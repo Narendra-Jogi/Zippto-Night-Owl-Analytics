@@ -14,6 +14,13 @@ for page in app.radio[0].options:
     app.radio[0].set_value(page).run()
     check()
     print(page, "OK")
+    if page=="Forecast":
+        assert [m.value for m in app.metric]==["14,152","13,170 – 15,134","45.4 orders"]
+        for city,orders in [("Bengaluru","4,892"),("Mumbai","4,444"),("Gurugram","2,476"),("Hyderabad","2,340"),("All cities","14,152")]:
+            app.selectbox[0].select(city).run()
+            check()
+            assert app.metric[0].value==orders
+        assert any("Do night buyers" in h.value for h in app.subheader)
     if page=="Fee experiment":
         assert not app.warning
         assert len(app.selectbox[0].options)==7

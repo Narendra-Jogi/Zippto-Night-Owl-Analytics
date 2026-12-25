@@ -10,6 +10,7 @@ on:
       - insights.py
       - fee_effects.csv
       - experiment.py
+      - forecast.py
       - .github/workflows/public-dashboard.yml
 permissions: {}
 jobs:
@@ -73,5 +74,11 @@ jobs:
               f.get_by_text("Does the result survive adjustment?",exact=True).first.wait_for(timeout=30000)
               f.get_by_text("Download experiment comparison CSV",exact=True).first.wait_for(timeout=30000)
               print("Experiment sensitivity analysis available",flush=True)
+              f.get_by_text("Forecast",exact=True).first.click(timeout=30000)
+              f.get_by_text("Download 28-night forecast CSV",exact=True).first.wait_for(timeout=30000)
+              f.get_by_text("14,152",exact=True).first.wait_for(timeout=15000)
+              f.get_by_role("tab",name="Model accuracy").first.click(timeout=15000)
+              f.get_by_text("Download backtest CSV",exact=True).first.wait_for(timeout=15000)
+              print("Public demand forecast and model tests available",flush=True)
               browser.close()
           PY

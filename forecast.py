@@ -58,7 +58,7 @@ def project(nights):
     ix = np.argsort(-(pattern-counts).ravel(),kind="stable")[:extra]
     counts.flat[ix] += 1
     future = pd.DataFrame(np.tile(counts,(4,1)),columns=cities,
-                          index=pd.date_range(dates[-1]+pd.Timedelta(days=1),periods=28))
+                          index=pd.date_range(dates[-1]+pd.offsets.Day(1),periods=28))
     future[ALL] = future.sum(axis=1)
     future.index.name = "Date"
     rows = []
@@ -85,5 +85,9 @@ if __name__ == "__main__":
         assert np.isclose(weights(m,8).sum(),1)
     base = b[(b.City==ALL)&(b.Model=="Last week")&(b.Horizon==1)]
     assert base["Absolute error"].mean()==55
+    assert winner=="Last week" and f[ALL].sum()==14152
+    assert p[(p.City==ALL)&(p.Weeks==4)].iloc[0,3:].tolist()==[13170,15134]
+    assert np.isclose(s[(s.City==ALL)&(s.Model==winner)].MAE.iloc[0],45.4)
+    assert np.array_equal(f.iloc[:7].to_numpy(), n.groupby(["date","city"]).size().unstack().tail(7).assign(**{ALL:lambda z:z.sum(axis=1)}).to_numpy())
     print(winner,p.to_string(index=False),s[s.City==ALL].to_string(index=False),f.head(7).to_string(),sep="\n")
     print(b[(b.City==ALL)&(b.Model==winner)].to_string(index=False))

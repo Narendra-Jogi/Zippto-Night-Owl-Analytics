@@ -113,6 +113,34 @@ Weekly night volume was 3,946, 3,766, 3,791, 3,560, 3,538, 3,637, 3,567 and 3,53
 
 **Base forecast**  3,538 orders in each week starting 23 Nov, 30 Nov, 7 Dec and 14 Dec 2026. Total 14,152. Four one-step tests cannot validate a four-week horizon. Reforecast if fees or coverage change.
 
+## How many night deliveries should stores plan for?
+
+From 23 November through 20 December 2026, the forecast is **14,152 deliveries**, with an approximate 80% prediction interval of **13,170–15,134** under unchanged coverage and pricing.
+
+| Market | Per week | Four weeks | Four-week 80% interval |
+| --- | ---: | ---: | ---: |
+| Bengaluru | 1,223 | 4,892 | 4,417 to 5,367 |
+| Mumbai | 1,111 | 4,444 | 4,110 to 4,778 |
+| Gurugram | 619 | 2,476 | 2,342 to 2,610 |
+| Hyderabad | 585 | 2,340 | 2,141 to 2,539 |
+| Network | 3,538 | 14,152 | 13,170 to 15,134 |
+
+Repeating the latest week had the smallest mean absolute error across ten overlapping weekly predictions. At the end of weeks 4–7, each model used only data available then to predict every remaining week through week 8. The one complete four-week test predicted 14,240 deliveries against 14,280 observed. These weeks also informed model selection.
+
+| Method | Network MAE in orders |
+| --- | ---: |
+| Last week | 45.4 |
+| Two-week mean | 67.3 |
+| Exponential smoothing | 83.92 |
+| Four-week mean | 122.78 |
+| All-history weekday mean | 165.77 |
+
+Run [forecast.py](forecast.py) with Python to reproduce the comparison. The [dashboard](https://zippto-by-narendra.streamlit.app/) includes all 28 dates, individual city results and the backtest CSV.
+
+Each method combines matching weekdays. Exponential smoothing gives the newest observation weight 0.5. Models compete on network weekly totals. Daily patterns are planning assumptions. The chosen method repeats the last seven dates by weekday in each city.
+
+For a horizon of H weeks and historical weights w, the approximate 80% prediction half-width is t(0.90, df) × s × √(H + H² Σw²). The residual standard deviation s comes from projecting eight weekly totals onto a constant and w, leaving six degrees of freedom for the selected model. This accounts for uncertainty in the estimated level. It assumes independent, stable, approximately normal weekly demand and ignores selection uncertainty. Compute network intervals from network totals because cities may move together.
+
 ## Audit trail  |  3 August to 22 November 2026
 
 | Check | Before | Affected | After | Action |

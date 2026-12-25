@@ -228,19 +228,67 @@ elif page=="Fee experiment":
     st.write("Free minus paid. Each assigned user enters once, including nonbuyers. Pointwise normal intervals use user-level variation and linearized ratio errors. Conversion gaps are percentage points. Late minus early compares weekly averages for weeks 5–8 versus 1–4 within each user.")
     st.write("Shared capacity can link outcomes across users. Variable CM isolates the waiver at fixed staffing. Closing stores requires a separate experiment.")
 elif page=="Forecast":
+    from forecast import ALL, project
     st.subheader("Four weeks under unchanged pricing")
-    y = n.groupby("week").size()
-    scores = {k:np.mean([abs(y.iloc[i]-y.iloc[i-k:i].mean()) for i in range(4,8)]) for k in (1,2,4)}
-    best = min(scores,key=scores.get)
-    pred = round(y.tail(best).mean())
-    st.metric("Expected orders over four weeks",f"{pred*4:,}")
-    st.write("Rolling one-week mean absolute error by lookback", {str(k):float(v) for k,v in scores.items()})
-    fig=go.Figure()
-    fig.add_scatter(x=list(range(1,9)),y=y.tolist(),name="Observed",line_color=colors[0])
-    fig.add_scatter(x=list(range(8,13)),y=[y.iloc[-1]]+[pred]*4,name="Forecast",line=dict(dash="dot",color=colors[1]))
-    plot(fig)
-    st.dataframe(pd.DataFrame({"Week starting":pd.date_range("2026-11-23",periods=4,freq="7D"),"Orders":pred}))
-    st.caption("Four one-step holdouts offer limited evidence for a month-long projection. Rerun after any fee change.")
+    st.caption("23 November – 20 December 2026 · Night deliveries, 00:00–04:00 IST · Same stores and fee mix")
+    winner,hist,future,plan,scores,tests = project(n)
+    scope = st.selectbox("Forecast market",[ALL,*sorted(n.city.unique())])
+    month = plan[plan.Weeks==4].set_index("City")
+    weekly = plan[plan.Weeks==1].set_index("City")
+    total,weekrow = month.loc[scope],weekly.loc[scope]
+    perf = scores[scores.City==scope].drop(columns="City").sort_values("MAE")
+    mae = perf.loc[perf.Model==winner,"MAE"].iloc[0]
+    a,b,c = st.columns(3)
+    a.metric("Expected orders over four weeks",f"{total.Orders:,}")
+    b.metric("80% prediction interval",f"{total['Low 80%']:,} – {total['High 80%']:,}")
+    c.metric("Weekly backtest MAE",f"{mae:,.1f} orders")
+    st.write(f"**{winner}** had the lowest average absolute error across the network. The same model applies to each city so their orders add up. The forecast repeats the latest Monday–Sunday pattern for four weeks." if winner=="Last week" else f"Network selection · {winner}")
+    st.caption("Only eight weeks of history and one complete four-week test. The bands assume stable weekly demand. Changes in fees, coverage or holiday demand could move orders outside them.")
+    dates = future.index[::7]
+    series = future[scope].to_numpy().reshape(4,7).sum(axis=1)
+    fig = go.Figure()
+    fig.add_scatter(x=dates,y=[weekrow["Low 80%"]]*4,mode="lines",line_width=0,showlegend=False,hoverinfo="skip")
+    fig.add_scatter(x=dates,y=[weekrow["High 80%"]]*4,mode="lines",line_width=0,fill="tonexty",
+                    fillcolor="rgba(181,134,249,.19)",name="Weekly 80% range",hoverinfo="skip")
+    fig.add_scatter(x=hist.index,y=hist[scope],mode="lines+markers",name="Observed",line_color=colors[0])
+    fig.add_scatter(x=[hist.index[-1],*dates],y=[hist[scope].iloc[-1],*series],mode="lines+markers",
+                    name="Forecast",line=dict(color=colors[1],dash="dot"))
+    fig.update_xaxes(tickformat="%d %b",dtick=604800000)
+    fig.update_yaxes(title="Orders per week")
+    plot(fig,360)
+    st.caption("Each shaded range applies to a single week. The four-week range above accounts for shared uncertainty in the estimated demand level.")
+    tab1,tab2,tab3 = st.tabs(["Weekly plan","Nightly demand","Model accuracy"])
+    with tab1:
+        table = pd.DataFrame({"Week starting":dates.strftime("%d %b %Y"),"Orders":series,
+                              "Low 80%":weekrow["Low 80%"],"High 80%":weekrow["High 80%"]})
+        st.dataframe(table,hide_index=True,width="stretch")
+        st.markdown("**Four-week totals across markets**")
+        st.dataframe(month.drop(columns="Weeks"),width="stretch")
+        st.caption("City ranges do not add up. The network range uses actual variation in total orders across all cities.")
+    with tab2:
+        pat = future[scope].iloc[:7]
+        st.write(f"Plan for the highest volume on **{pat.idxmax():%A}** at **{pat.max():,} orders** per night in {scope}. The weekday pattern is a planning assumption.")
+        fig = go.Figure(go.Bar(x=pat.index.strftime("%a"),y=pat,text=pat,textposition="auto",
+                                marker_color=[colors[1] if v==pat.max() else colors[0] for v in pat]))
+        fig.update_yaxes(title="Projected deliveries")
+        plot(fig,285)
+        st.dataframe(future.rename_axis("Date").reset_index(),hide_index=True,width="stretch")
+    with tab3:
+        st.write("Each test trains through week 4, 5, 6 or 7 and predicts the remaining weeks through week 8. These ten overlapping predictions include four one-week tests and only one four-week-ahead test.")
+        st.dataframe(perf.round(2),hide_index=True,width="stretch")
+        st.caption("MAE averages absolute weekly errors. RMSE gives large errors more weight. WAPE divides total absolute error by total observed orders. Lower is better. Network MAE selects the model. A city may have another local winner.")
+        local = tests[tests.City==scope]
+        full = local[(local.Model==winner)&(local["Through week"]==4)]
+        st.write(f"Using only weeks 1–4, the selected method projected {full.Predicted.sum():,.0f} orders for weeks 5–8 in {scope}. Actual deliveries totaled {full.Observed.sum():,}. This period also contributed to model selection.")
+        st.markdown("**Selected model by forecast horizon**")
+        by_h = local[local.Model==winner].groupby("Horizon")["Absolute error"].agg(["size","mean"])
+        st.dataframe(by_h.rename(columns={"size":"Tests","mean":"MAE"}).round(2),width="stretch")
+        st.caption("Each model uses matching weekdays from last week, two weeks, four weeks, all available weeks or exponential smoothing with weight 0.5. The original one-week network comparison remains below.")
+        base = tests[(tests.City==ALL)&(tests.Horizon==1)].groupby("Model")["Absolute error"].mean()
+        st.write("Original one-week MAE · " + " · ".join(f"{k} {base[k]:.1f}" for k in ["Last week","2-week mean","4-week mean"]))
+        st.write("Approximate Student t prediction intervals assume independent weeks with stable mean and variance. They exclude model selection uncertainty. Backtest scores describe the data used for selection.")
+        st.download_button("Download backtest CSV",tests.to_csv(index=False).encode(),"night_backtest.csv","text/csv")
+    st.download_button("Download 28-night forecast CSV",future.to_csv().encode(),"night_forecast.csv","text/csv")
     st.subheader("Do night buyers order more by day?")
     st.dataframe(u.groupby(u.n.gt(0).rename("Night buyer"))[["prior","day"]].mean())
     st.caption("Equal eight-week windows. Night buyers select themselves. See Fee experiment for randomized daytime evidence.")

@@ -21,10 +21,11 @@ jobs:
           python - <<'PY'
           import pymupdf
           doc = pymupdf.open("Report.pdf")
-          assert len(doc) == 9 and not doc.is_repaired
+          assert len(doc) == 10 and not doc.is_repaired
           assert "CFO MEMO" in doc[0].get_text()
           assert "32.64%" in doc[7].get_text() and "SBEN01" in doc[7].get_text()
           assert "2,000" in doc[8].get_text() and "Adjusted" in doc[8].get_text()
+          assert "14,152" in doc[9].get_text() and "Bengaluru" in doc[9].get_text()
           for page in doc:
               assert page.get_pixmap().width > 0
               words = page.get_text("words")

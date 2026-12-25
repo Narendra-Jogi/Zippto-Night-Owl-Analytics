@@ -118,6 +118,30 @@ Before deduplication, 102,224 UTC timestamps were converted to IST and 102,359 c
 
 Each view in the [live dashboard](https://zippto-by-narendra.streamlit.app/) includes a summary CSV download. To reproduce these results, run [mysql/insights.sql](mysql/insights.sql) in the same MySQL 8 session after [mysql/prepare.sql](mysql/prepare.sql).
 
+## How many night deliveries should stores plan for?
+
+From 23 November through 20 December 2026, the forecast is **14,152 deliveries**, with an approximate 80% prediction interval of **13,170–15,134** under unchanged coverage and pricing.
+
+| Market | Per week | Four weeks | Four-week 80% interval |
+| --- | ---: | ---: | ---: |
+| Bengaluru | 1,223 | 4,892 | 4,417 to 5,367 |
+| Mumbai | 1,111 | 4,444 | 4,110 to 4,778 |
+| Gurugram | 619 | 2,476 | 2,342 to 2,610 |
+| Hyderabad | 585 | 2,340 | 2,141 to 2,539 |
+| Network | 3,538 | 14,152 | 13,170 to 15,134 |
+
+Repeating the latest week had the smallest mean absolute error across ten overlapping weekly predictions. At the end of weeks 4–7, each model used only data available then to predict every remaining week through week 8. The one complete four-week test predicted 14,240 deliveries against 14,280 observed. These weeks also informed model selection.
+
+| Method | Network MAE in orders |
+| --- | ---: |
+| Last week | 45.4 |
+| Two-week mean | 67.3 |
+| Exponential smoothing | 83.92 |
+| Four-week mean | 122.78 |
+| All-history weekday mean | 165.77 |
+
+Run [forecast.py](forecast.py) with Python to reproduce the comparison. The [dashboard](https://zippto-by-narendra.streamlit.app/) includes all 28 dates, individual city results and the backtest CSV.
+
 ## Run the 12 queries in MySQL Workbench
 
 1. Extract the [original v1.1 dataset](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip). Run [mysql/schema.sql](mysql/schema.sql) once on a MySQL 8 server. It creates a fresh database named `zippto_practice_v11`.
