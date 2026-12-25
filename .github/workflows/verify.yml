@@ -36,6 +36,11 @@ jobs:
           PY
       - name: Check 12 SQL results and eleven views
         run: python smoke_test.py
+      - name: Verify adjusted effects and 2000 customer resamples
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: python experiment.py --write
   mysql:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
