@@ -1,6 +1,6 @@
 ![Zippto Night Owl · The city sleeps. The data speaks. Across four cities, 16 stores delivered 29,343 orders in 56 nights.](assets/after-midnight.svg)
 
-[Read the CFO memo and analysis](Report.md) · [12 SQL queries](answers.sql) · [Streamlit source](app.py) · [Test runs](https://github.com/Narendra-Jogi/Zippto-Night-Owl-Analytics/actions)
+[CFO report (PDF)](Report.pdf) · [Read online](Report.md) · [12 SQL queries](answers.sql) · [Streamlit source](app.py) · [Test runs](https://github.com/Narendra-Jogi/Zippto-Night-Owl-Analytics/actions)
 
 # Who orders groceries at midnight?
 

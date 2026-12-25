@@ -7,13 +7,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m compileall -q app.py engine.py smoke_test.py
+      - name: Check PDF text, chart-free page geometry and SQL coverage
+        run: |
+          python -m pip install pymupdf
+          python - <<'PY'
+          import pymupdf
+          doc = pymupdf.open("Report.pdf")
+          assert len(doc) == 7 and not doc.is_repaired
+          assert "CFO MEMO" in doc[0].get_text()
+          for page in doc:
+              assert page.get_pixmap().width > 0
+              words = page.get_text("words")
+              assert all(0 < x[0] and x[2]<580 for x in words)
+              spans = [s for block in page.get_text("dict")["blocks"] for line in block["lines"] for s in line["spans"]]
+              for a,b in zip(spans,spans[1:]):
+                  if abs(a["origin"][1]-b["origin"][1])<1:
+                      assert a["bbox"][2] <= b["bbox"][0]+0.1, (a["text"],b["text"])
+          assert sum(doc[i].get_text().count("SELECT") for i in [5,6]) >= 12
+          PY
       - name: Check 12 SQL results and eight views
         run: python smoke_test.py

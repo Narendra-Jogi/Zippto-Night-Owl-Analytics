@@ -27,11 +27,12 @@ nav=["Overview","Day vs night","Unit economics","Customers","Fee experiment","Fo
 with st.sidebar:
     logo=Path("Zippto Night Owl Dashboard Banner.png")
     if logo.exists():
-        st.image(str(logo),use_container_width=True)
+        st.image(str(logo),width="stretch")
     else:
-        st.image("assets/owl.svg",use_container_width=True)
+        st.image("assets/owl.svg",width="stretch")
         st.caption("NIGHT OWL  /  The city sleeps. The data speaks.")
     page=st.radio("Workspace",nav)
+    st.link_button("Open CFO report ↗","https://github.com/Narendra-Jogi/Zippto-Night-Owl-Analytics/blob/main/Report.pdf")
     st.divider()
     st.caption("Narendra Jogi · India AI Open")
 
@@ -51,7 +52,7 @@ def plot(fig,height=315):
         height=height,legend=dict(orientation="h",y=-.24),hoverlabel=dict(bgcolor="#292431"))
     fig.update_xaxes(gridcolor="#303039")
     fig.update_yaxes(gridcolor="#303039")
-    st.plotly_chart(fig,use_container_width=True,config={"displaylogo":False})
+    st.plotly_chart(fig,width="stretch",config={"displaylogo":False})
 
 def money(x):
     return ("−" if x<0 else "")+"₹"+(f"{abs(x)/1e7:.2f} Cr" if abs(x)>=1e7 else f"{abs(x)/1e5:.2f} lakh" if abs(x)>=1e5 else f"{abs(x):,.2f}")
@@ -111,10 +112,10 @@ if page=="Overview":
     st.subheader("Drill down to a store")
     market=st.selectbox("Inspect market",sorted(f.city.unique()))
     sub=f[f.city==market]
-    st.dataframe(pd.DataFrame({k:summarize(x) for k,x in sub.groupby("store_id")}).T.round(2),use_container_width=True)
+    st.dataframe(pd.DataFrame({k:summarize(x) for k,x in sub.groupby("store_id")}).T.round(2),width="stretch")
     store_id=st.selectbox("Inspect store",sorted(sub.store_id.unique()))
     rows=sub[sub.store_id==store_id].groupby(["week","hour"]).agg(orders=("gmv","size"),GMV=("gmv","sum"),CM_per_order=("cm","mean")).round(2)
-    st.dataframe(rows,use_container_width=True)
+    st.dataframe(rows,width="stretch")
     st.download_button("Download hourly breakdown",rows.to_csv().encode(), "store_hours.csv")
 
 elif page=="Day vs night":
