@@ -55,3 +55,37 @@ with conn, conn.cursor() as cur, zipfile.ZipFile(io.BytesIO(res.content)) as z:
         actual.append(result)
     verify(actual,post,users,audit)
     print("PASS: 12 MySQL results match both independent CSV totals and dashboard results.")
+
+    from insights import retention, segments, ranking
+    import numpy as np
+    cohort = retention(users)
+    groups = segments(users)
+    stores = ranking(post[post.band=="Night"])
+    assert len(cohort)==36 and cohort.loc[cohort["Weeks later"]==0,"Cohort size"].sum()==8968
+    assert groups.Users.sum()==42000 and groups.Orders.sum()==29343
+    assert groups.Users.iloc[2:].sum()==7687
+    assert len(stores)==16 and (stores.Contribution>0).sum()==1
+    assert abs(stores.Contribution.sum()+631513.4296)<.01
+    assert np.allclose(stores.Staffing,56*2300)
+    expected = [cohort.values, groups.reset_index()[["index","Users","Orders","GMV"]].values,
+                stores[["Rank","City","Store","Orders","Contribution","CM per order"]].values]
+    code = Path("mysql/insights.sql").read_text(encoding="utf-8")
+    sql = [s.strip() for s in code.split(";") if s.strip()]
+    assert len(sql)==3
+    for title,q,want in zip(["Retention","Segments","Stores"],sql,expected):
+        cur.execute(q)
+        data=cur.fetchall()
+        assert len(data)==len(want)
+        for row,prior in zip(data,want):
+            assert len(row)==len(prior)
+            for got,target in zip(row,prior):
+                if isinstance(target,str):
+                    assert got==target
+                else:
+                    assert abs(float(got)-float(target))<0.00001,(title,got,target)
+        print(title,"matches MySQL",flush=True)
+    for age in (1,4):
+        observed=cohort[cohort["Weeks later"]==age]
+        print("Follow-up",age,observed["Active buyers"].sum(),observed["Cohort size"].sum())
+    print(groups.round(2).to_string(index=False))
+    print(stores.round(2).to_string(index=False))
