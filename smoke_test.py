@@ -4,7 +4,7 @@ def check():
     assert not app.exception, [x.message for x in app.exception]
     assert not app.error, [x.value for x in app.error]
 check()
-assert len(app.radio[0].options)==8
+assert len(app.radio[0].options)==11
 assert "29,343" in str([m.value for m in app.markdown])
 app.selectbox[0].select("Bengaluru").run()
 check()
@@ -22,3 +22,23 @@ for page in app.radio[0].options:
         app.text_input[0].set_value("Which city has the lowest margin?").run()
         check()
         assert "Hyderabad" in str([m.value for m in app.markdown])
+    if page in ("Cohort retention","Customer segments"):
+        assert app.metric[0].value == ("8,968" if page=="Cohort retention" else "42,000")
+        app.selectbox[0].select("Mumbai").run()
+        app.selectbox[1].select("free_delivery").run()
+        check()
+        assert int(app.metric[0].value.replace(",",""))>0
+        if page=="Customer segments":
+            assert app.metric[0].value=="6,387"
+        app.selectbox[0].select("All").run()
+        app.selectbox[1].select("Both").run()
+        check()
+    if page=="Store rankings":
+        assert app.metric[0].value=="1 of 16" and app.metric[1].value=="SBEN01"
+        app.selectbox[0].select("Mumbai").run()
+        app.selectbox[1].select("CM per order").run()
+        check()
+        assert app.metric[0].value=="0 of 4" and app.metric[1].value=="SMUM02"
+app.radio[0].set_value("Overview").run()
+check()
+assert "29,343" in str([m.value for m in app.markdown])

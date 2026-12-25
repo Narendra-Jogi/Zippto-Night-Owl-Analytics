@@ -7,6 +7,7 @@ on:
       - answers.sql
       - engine.py
       - app.py
+      - insights.py
       - .github/workflows/public-dashboard.yml
 permissions: {}
 jobs:
@@ -57,5 +58,14 @@ jobs:
               f.get_by_text("Data quality",exact=True).first.click(timeout=15000)
               f.get_by_text("z_delivered",exact=False).first.wait_for(timeout=45000)
               print("Shared MySQL answer file visible in Data quality",flush=True)
+              for name, heading in [
+                  ("Cohort retention","Who came back in a later week?"),
+                  ("Customer segments","Which customers drive night demand?"),
+                  ("Store rankings","Which stores covered overnight staffing?")]:
+                  f.get_by_text(name,exact=True).first.click(timeout=45000)
+                  f.get_by_text(heading,exact=True).first.wait_for(timeout=30000)
+                  f.get_by_text("Download "+name.lower()+" CSV",exact=True).first.wait_for(timeout=30000)
+                  print("Public page loaded:",name,flush=True)
+              f.get_by_text("1 of 16",exact=True).first.wait_for(timeout=10000)
               browser.close()
           PY

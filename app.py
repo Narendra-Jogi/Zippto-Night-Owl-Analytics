@@ -23,7 +23,8 @@ st.markdown("""
 @media(max-width:1150px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>""",unsafe_allow_html=True)
-nav=["Overview","Day vs night","Unit economics","Customers","Fee experiment","Forecast","Ask Owl","Data quality"]
+additional=["Cohort retention","Customer segments","Store rankings"]
+nav=["Overview","Day vs night","Unit economics","Customers","Fee experiment","Forecast","Ask Owl","Data quality"]+additional
 with st.sidebar:
     logo=Path("Zippto Night Owl Dashboard Banner.png")
     if logo.exists():
@@ -86,6 +87,21 @@ if page in ["Overview","Customers","Ask Owl","Day vs night"]:
         tiles.append(f'<div class="tile">{label}<div class="value {tone}">{display}</div></div>')
     st.markdown('<div class="grid">'+"".join(tiles)+'</div>',unsafe_allow_html=True)
     st.caption("Repeat counts buyers with two or more deliveries in this selection. Costs retain their store-date allocation.")
+elif page in additional:
+    from insights import retention, segments, ranking
+    def export(data,name):
+        st.download_button("Download "+name.replace("_"," ")+" CSV",
+                           data.round(4).to_csv(index=False).encode("utf-8-sig"),name+".csv")
+    if page!="Store rankings":
+        left,right=st.columns(2)
+        home=left.selectbox("Home city",["All",*sorted(u.city.unique())])
+        arm=right.selectbox("Assignment",["Both","control","free_delivery"])
+        people=u
+        if home!="All":
+            people=people[people.city==home]
+        if arm!="Both":
+            people=people[people.experiment_group==arm]
+        st.caption("All eight weeks · 00:00–03:59 IST · Customers grouped by home city. Fee-group comparisons here are descriptive.")
 else:
     st.caption("Full study population · 42,000 assigned customers · midnight to 04:00 IST excluded at 04:00")
 
@@ -215,3 +231,80 @@ elif page=="Data quality":
         st.dataframe(answer,hide_index=True)
         st.code(sql,language="sql")
     st.download_button("Save SQL",";\n\n".join(SQL)+";","answers.sql")
+
+elif page=="Cohort retention":
+    st.subheader("Who came back in a later week?")
+    cohort=retention(people)
+    if cohort.empty:
+        st.info("No night buyers in this group.")
+        st.stop()
+    cols=st.columns(3)
+    buyers=int(cohort.loc[cohort["Weeks later"]==0,"Cohort size"].sum())
+    cols[0].metric("Night buyers",f"{buyers:,}")
+    for col,age,title in [(cols[1],1,"Next week"),(cols[2],4,"Four weeks later")]:
+        eligible=cohort[cohort["Weeks later"]==age]
+        denom=int(eligible["Cohort size"].sum())
+        back=int(eligible["Active buyers"].sum())
+        col.metric(title,f"{100*back/denom:.1f}%" if denom else "—")
+        col.caption(f"{back:,} of {denom:,} eligible buyers")
+    def matrix(key):
+        return cohort.pivot(index="First week",columns="Weeks later",values=key).reindex(columns=range(8))
+    rates=matrix("Retention %")
+    starts=pd.Timestamp("2026-09-28")
+    labels=[(starts+pd.Timedelta(days=7*(int(i)-1))).strftime("%d %b") for i in rates.index]
+    periods=["First"]+[f"+{i} wk" for i in range(1,8)]
+    fig=go.Figure(go.Heatmap(z=rates.to_numpy(),x=periods,y=labels,
+        customdata=np.dstack([matrix("Active buyers"),matrix("Cohort size")]),
+        colorscale=[[0,"#25232e"],[.35,"#573784"],[1,"#7746ad"]],zmin=0,zmax=100,
+        text=rates.map(lambda v:"" if pd.isna(v) else f"{v:.1f}%").to_numpy(),
+        texttemplate="%{text}",textfont=dict(color="#faf7ff"),xgap=4,ygap=4,showscale=False,
+        hoverongaps=False,hovertemplate="%{y} · %{x}<br>%{customdata[0]:,.0f} of %{customdata[1]:,.0f} buyers<extra></extra>"))
+    fig.update_yaxes(autorange="reversed",type="category",title="First night order · week of")
+    fig.update_xaxes(side="top",type="category")
+    plot(fig,400)
+    st.caption("Each row starts with a buyer’s first night-order week. A return counts once in that exact week, even after a gap. Blank cells fall beyond 22 November. The headline rates pool only cohorts with enough follow-up.")
+    st.info("Repeat rate includes another order in the same week. This view measures return in a different week.")
+    export(cohort,"cohort_retention")
+
+elif page=="Customer segments":
+    st.subheader("Which customers drive night demand?")
+    seg=segments(people)
+    cross=int(seg.Users.iloc[3:].sum())
+    a1,a2,a3=st.columns(3)
+    a1.metric("Assigned users",f"{len(people):,}")
+    a2.metric("Bought across weeks",f"{cross:,}")
+    a3.metric("4+ weeks · order share",f"{seg['Orders %'].iloc[-1]:.1f}%")
+    chart=seg.melt(id_vars="Segment",value_vars=["Users %","Orders %"],var_name="Share",value_name="Percent")
+    fig=px.bar(chart,x="Percent",y="Segment",color="Share",barmode="group",orientation="h",
+               color_discrete_sequence=colors,text_auto=".1f",category_orders={"Segment":seg.Segment.tolist()})
+    fig.update_xaxes(ticksuffix="%",title=None)
+    fig.update_yaxes(title=None)
+    plot(fig,370)
+    st.caption("Each assigned customer belongs to one group. An active week contains at least one night delivery. Same-week repeat buyers placed several orders in just one week.")
+    st.dataframe(seg.round(2),hide_index=True,width="stretch")
+    st.caption("GMV, contribution, AOV and contribution per order are in rupees. A late first purchase leaves fewer weeks to qualify for the 4+ group. Use Cohort retention to compare equal follow-up periods.")
+    export(seg,"customer_segments")
+
+elif page=="Store rankings":
+    st.subheader("Which stores covered overnight staffing?")
+    left,right=st.columns(2)
+    market=left.selectbox("Store city",["All",*sorted(n.city.unique())])
+    basis=right.selectbox("Rank by",["Contribution","CM per order"])
+    observed=n if market=="All" else n[n.city==market]
+    ranks=ranking(observed,basis)
+    best=ranks.iloc[0]
+    a1,a2,a3=st.columns(3)
+    a1.metric("Profitable stores",f"{int((ranks.Contribution>0).sum())} of {len(ranks)}")
+    a2.metric("Highest ranked",best.Store)
+    a3.metric("Total contribution",money(ranks.Contribution.sum()))
+    st.caption("Actual results across 56 nights and both fee groups. Each store carries ₹1,28,800 in staffing. Ranks recalculate within the selected city.")
+    fig=go.Figure(go.Bar(x=ranks[basis],y=ranks.Store,orientation="h",customdata=ranks[["City","Orders"]].values,
+        marker_color=["#53dbad" if x>0 else "#ff998f" for x in ranks[basis]],
+        hovertemplate="%{y} · %{customdata[0]}<br>%{customdata[1]:,} orders<br>₹%{x:,.2f}<extra></extra>"))
+    fig.update_xaxes(title=basis+" · ₹",zeroline=True,zerolinecolor="#ccc5de")
+    fig.update_yaxes(autorange="reversed",type="category",dtick=1)
+    plot(fig,max(270,len(ranks)*29+70))
+    st.write(f"{best.Store} in {best.City} averaged {best['Orders per shift']:.1f} orders per night. At its actual basket and fee mix, it needed {best['Break-even per shift']:.1f} to cover staffing.")
+    st.dataframe(ranks.round(2),hide_index=True,width="stretch")
+    st.caption("Break-even orders per shift = ₹2,300 divided by average contribution before staffing. See Unit economics to simulate fee changes.")
+    export(ranks,"store_rankings")
