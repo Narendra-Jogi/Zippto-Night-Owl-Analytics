@@ -14,6 +14,12 @@ for page in app.radio[0].options:
     app.radio[0].set_value(page).run()
     check()
     print(page, "OK")
+    if page=="Fee experiment":
+        assert not app.warning
+        assert len(app.selectbox[0].options)==7
+        app.selectbox[0].select("Night conversion (percentage points)").run()
+        check()
+        assert any("crosses zero" in s.value for s in app.caption)
     if page=="Unit economics":
         app.slider[1].set_value(100).run()
         check()

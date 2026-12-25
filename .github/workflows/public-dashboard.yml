@@ -8,6 +8,8 @@ on:
       - engine.py
       - app.py
       - insights.py
+      - fee_effects.csv
+      - experiment.py
       - .github/workflows/public-dashboard.yml
 permissions: {}
 jobs:
@@ -67,5 +69,9 @@ jobs:
                   f.get_by_text("Download "+name.lower()+" CSV",exact=True).first.wait_for(timeout=30000)
                   print("Public page loaded:",name,flush=True)
               f.get_by_text("1 of 16",exact=True).first.wait_for(timeout=10000)
+              f.get_by_text("Fee experiment",exact=True).first.click(timeout=30000)
+              f.get_by_text("Does the result survive adjustment?",exact=True).first.wait_for(timeout=30000)
+              f.get_by_text("Download experiment comparison CSV",exact=True).first.wait_for(timeout=30000)
+              print("Experiment sensitivity analysis available",flush=True)
               browser.close()
           PY

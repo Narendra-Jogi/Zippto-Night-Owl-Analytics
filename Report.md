@@ -53,7 +53,7 @@ The 42,000 assignments include every nonbuyer. Control recorded 13,589 night ord
 | Hyderabad | 3731 | 3727 |
 | Gurugram | 3798 | 3729 |
 
-Signup age was about three days lower in the free arm, with a confidence interval excluding zero. Pre-launch order frequency was similar. Check age-adjusted estimates before making a rollout decision. Balance on observed attributes cannot exclude interference through shared delivery capacity.
+Signup age was about three days lower in the free arm, with a confidence interval excluding zero. Pre-launch order frequency was similar. The adjusted estimates below give a similar result. Balance on observed attributes cannot exclude interference through shared delivery capacity.
 
 | Outcome | Paid | Free | Gap | 95% interval | p |
 | --- | --- | --- | --- | --- | --- |
@@ -69,6 +69,26 @@ Signup age was about three days lower in the free arm, with a confidence interva
 | Late − early weekly | 0.0013 | -0.0106 | -0.0119 | -0.0159 to -0.0079 | <0.001 |
 
 Free minus control. Conversion means at least one night delivery. Its difference is in percentage points. Two-sided normal tests use independent user-level variances and pointwise 95% intervals. For AOV and CM per order, divide arm totals and estimate uncertainty from each user’s numerator less the ratio times order count, scaled by mean orders. Buyer composition can change. Allocated staffing is shared, so use variable CM per assigned user for the fee decision.
+
+### Does the result survive adjustment?
+
+After adjustment, free delivery added about 97 night orders per 1,000 assigned customers over eight weeks. Contribution before staffing fell by ₹12.48 per customer (95% interval from ₹10.84 to ₹14.03 lost). The interval for conversion includes zero. The fall in weekly lift persists after adjustment.
+
+| Free minus paid | Original | Adjusted | Adjusted 95% bootstrap interval |
+| --- | ---: | ---: | ---: |
+| Night conversion (pp) | 0.3531 | 0.3558 | -0.4118 to 1.1380 |
+| Night orders per user | 0.0966 | 0.0968 | 0.0686 to 0.1270 |
+| Variable CM per user (INR) | -12.48 | -12.48 | -14.03 to -10.84 |
+| Day orders per user | 0.0326 | 0.0364 | -0.0086 to 0.0813 |
+| Weekly change in night orders/user | -0.0119 | -0.0119 | -0.0161 to -0.0080 |
+| Basket value (INR) | 0.99 | 0.93 | -4.04 to 5.79 |
+| CM per order (INR) | -24.60 | -24.92 | -26.49 to -23.37 |
+
+We fit separate linear regressions in each arm with signup age, pre-launch orders and home city indicators, then average predictions over the pooled customer mix. Conversion is in percentage points. AOV and contribution per order divide standardized amounts by standardized orders. Weekly change compares weeks 5–8 with weeks 1–4.
+
+We resample whole customers within each arm 2,000 times with replacement, keeping zero-order users and eight-week histories together. Each draw refits both models and recomputes the pooled mix. The 2.5th and 97.5th percentiles give pointwise intervals. The randomized differences remain primary. Neither approach eliminates shared-capacity spillovers or changes in buyer composition.
+
+Run [experiment.py](experiment.py) with Python to verify [both sets of intervals](fee_effects.csv). The random seed is 20260928.
 
 ### Weekly frequency per 1,000 assigned customers
 

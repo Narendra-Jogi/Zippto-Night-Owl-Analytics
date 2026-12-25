@@ -184,10 +184,49 @@ elif page=="Fee experiment":
     st.write(f"50:50 exact test p = {binomtest(int(counts.control),len(u)).pvalue:.4f} · City balance p = {chi2_contingency(pd.crosstab(u.city,u.experiment_group))[1]:.4f}")
     stats = compare(u)
     st.metric("Night orders per assigned user · relative lift",f"{answers[-1].iloc[0,2]:+.2f}%")
+    st.subheader("Does the result survive adjustment?")
+    effects = pd.read_csv(Path(__file__).with_name("fee_effects.csv")).set_index("Metric")
+    if not np.allclose(effects.Raw,stats.loc[effects.index,"Difference"],atol=1e-7,rtol=0):
+        st.warning("The experiment data changed. Rebuild fee_effects.csv before using the sensitivity check.")
+    else:
+        st.write("Customers in the free group had signed up about three days more recently. We compared the groups at the same mix of signup age, home city and order history.")
+        st.info("After adjustment, free delivery added about 97 night orders per 1,000 assigned customers over eight weeks. Contribution before staffing fell by ₹12.48 per customer (95% interval from ₹10.84 to ₹14.03 lost).")
+        units = {"Variable CM / assigned":"Contribution before staffing per assigned user (₹)",
+                 "Orders / assigned":"Night orders per assigned user",
+                 "Night conversion, %":"Night conversion (percentage points)",
+                 "AOV":"Average order value (₹)",
+                 "CM / order":"Contribution per order after staffing (₹)",
+                 "Day orders / assigned":"Day orders per assigned user",
+                 "Late minus early / week":"Change in weekly orders per user, last four weeks vs first four"}
+        options = {v:k for k,v in units.items()}
+        chosen = options[st.selectbox("Compare effects",list(options))]
+        row = effects.loc[chosen]
+        fig = go.Figure()
+        for label,value,lo,hi,color in [
+            ("Original",row.Raw,row["Raw low"],row["Raw high"],colors[0]),
+            ("Adjusted",row.Adjusted,row.Low,row.High,colors[1])]:
+            fig.add_trace(go.Scatter(x=[value],y=[label],mode="markers",showlegend=False,
+                marker=dict(color=color,size=13),name=label,
+                error_x=dict(type="data",symmetric=False,array=[hi-value],arrayminus=[value-lo],color=color,thickness=3),
+                hovertemplate="%{x:+.4f}<extra>%{fullData.name}</extra>"))
+        fig.add_vline(x=0,line_dash="dot",line_color="#c6bfd0")
+        fig.update_xaxes(title="Free minus paid · 95% bootstrap intervals",rangemode="tozero")
+        fig.update_yaxes(autorange="reversed")
+        plot(fig,205)
+        st.write(f"Adjusted difference **{row.Adjusted:+.4f}** · 95% interval **{row.Low:+.4f} to {row.High:+.4f}**.")
+        st.caption("The interval crosses zero. The direction remains uncertain." if row.Low<=0<=row.High else
+                   "Both endpoints are below zero. The free group had the lower outcome." if row.High<0 else
+                   "Both endpoints are above zero. The free group had the higher outcome.")
+        with st.expander("All seven effects and how to read them"):
+            st.dataframe(effects.round(4),width="stretch")
+            st.write("Each of 2,000 draws resamples whole customers within their assigned group, keeping nonbuyers and all eight weeks together. We refit separate linear models and average predictions over the pooled baseline mix. For AOV and contribution per order we divide predicted totals by predicted orders.")
+            st.write("Low and high are the 2.5th and 97.5th percentiles for each outcome separately. The original experiment table uses normal intervals. Treat the adjusted results as sensitivity checks. Buyer mix and shared rider capacity still matter.")
+        st.download_button("Download experiment comparison CSV",effects.to_csv().encode(),"fee_effects.csv","text/csv")
+    st.subheader("Weekly demand and original estimates")
     plot(px.line(stats.tail(8).reset_index(),x="Metric",y=["Paid","Free"],markers=True,color_discrete_sequence=colors,labels={"value":"Orders per assigned user"}))
     st.dataframe(stats.round(5))
     st.write("Free minus paid. Each assigned user enters once, including nonbuyers. Pointwise normal intervals use user-level variation and linearized ratio errors. Conversion gaps are percentage points. Late minus early compares weekly averages for weeks 5–8 versus 1–4 within each user.")
-    st.write("Check the signup-age imbalance. Shared capacity can link outcomes across users. Variable CM isolates the waiver at fixed staffing. Closing stores requires a separate experiment.")
+    st.write("Shared capacity can link outcomes across users. Variable CM isolates the waiver at fixed staffing. Closing stores requires a separate experiment.")
 elif page=="Forecast":
     st.subheader("Four weeks under unchanged pricing")
     y = n.groupby("week").size()

@@ -42,6 +42,8 @@ The analysis uses customer-level uncertainty estimates. Signup age differed by a
 
 </details>
 
+**Does signup age explain the result?** After adjustment, free delivery added about 97 night orders per 1,000 assigned customers over eight weeks. Contribution before staffing fell by ₹12.48 per customer (95% interval from ₹10.84 to ₹14.03 lost). Explore all seven outcomes in **Fee experiment**. [See the resampling results](fee_effects.csv) or run `python experiment.py` from the project root to verify them. The [script](experiment.py) refits separate models in 2,000 customer samples and checks the adjusted estimates against a second regression formulation. Use `python experiment.py --write` to regenerate the aggregate CSV after a data update.
+
 ## What did it cost to keep the lights on?
 
 ![Night contribution was negative ₹6.32 lakh across both groups. Weekly order lift from the waiver fell from 29 per 1,000 customers to roughly zero.](assets/night-shift.svg)
