@@ -515,80 +515,87 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R /M 5 0 R >> >> /Contents 17 0 R >>
 endobj
 17 0 obj
-<< /Length 2642 >>
+<< /Length 2868 >>
 stream
 .09 .09 .16 rg 0 766 595 76 re f
 .68 .4 .92 rg 0 762 595 4 re f
 1 1 1 rg BT /B 15 Tf 36 808 Td (ZIPPTO    /    NIGHT OWL) Tj ET
 .86 .77 .99 rg BT /R 10 Tf 36 786 Td (The city sleeps. The data speaks.) Tj ET
-1 1 1 rg BT /B 10 Tf 405 798 Td (06   /   DUCKDB) Tj ET
+1 1 1 rg BT /B 10 Tf 405 798 Td (06   /   MYSQL 8) Tj ET
 .09 .09 .16 rg BT /B 22 Tf 36 723 Td (Business questions 1 to 6) Tj ET
 .09 .09 .16 rg BT /R 9 Tf 36 28 Td (Narendra Jogi     /     India AI Open      +      Data Analyst Build) Tj ET
 .36 .15 .58 rg BT /B 10 Tf 508 28 Td (06   /   07) Tj ET
 .84 .82 .9 rg 36 49 523 1 re f
-.09 .09 .16 rg BT /R 10 Tf 36 692 Td (The app registers raw events as raw, deliveries as d, launch deliveries as post, the midnight) Tj ET
-.09 .09 .16 rg BT /R 10 Tf 36 678 Td (subset as nights and the assignment-level table as users. All changes to the input should) Tj ET
-.09 .09 .16 rg BT /R 10 Tf 36 664 Td (flow through the app before rerunning these queries.) Tj ET
-.36 .15 .58 rg BT /B 13 Tf 36 638 Td (1    Delivered / all weeks) Tj ET
-.09 .09 .16 rg BT /B 10 Tf 36 616 Td (316,981) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 600 Td (SELECT count\(*\) AS delivered FROM d) Tj ET
-.36 .15 .58 rg BT /B 13 Tf 36 572 Td (2    Net GMV / ranked) Tj ET
-.09 .09 .16 rg BT /B 10 Tf 36 550 Td (Bengaluru Rs. 32123771.74 / Mumbai Rs. 29164027.49 / Gurugram Rs. 17017372.66 / Hyderabad) Tj ET
-.09 .09 .16 rg BT /B 10 Tf 36 536 Td (Rs. 16815852.52) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 520 Td (SELECT city, round\(sum\(net\),2\) AS net_gmv, rank\(\) OVER\(ORDER BY sum\(net\) DESC\) AS city_rank) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 507 Td (FROM post GROUP BY city ORDER BY city_rank) Tj ET
-.36 .15 .58 rg BT /B 13 Tf 36 479 Td (3    Night share) Tj ET
-.09 .09 .16 rg BT /B 10 Tf 36 457 Td (16.89039%) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 441 Td (SELECT 100.0*count\(*\) FILTER\(WHERE band='Night'\)/count\(*\) AS night_pct FROM post) Tj ET
-.36 .15 .58 rg BT /B 13 Tf 36 413 Td (4    AOV) Tj ET
-.09 .09 .16 rg BT /B 10 Tf 36 391 Td (Night Rs. 475.076 / day Rs. 575.301) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 375 Td (SELECT band, avg\(gmv\) AS aov FROM post GROUP BY band ORDER BY band) Tj ET
-.36 .15 .58 rg BT /B 13 Tf 36 347 Td (5    On time) Tj ET
-.09 .09 .16 rg BT /B 10 Tf 36 325 Td (Night 80.3122% / day 66.5840%) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 309 Td (SELECT band, 100*avg\(ontime\) AS on_time_pct FROM post GROUP BY band ORDER BY band) Tj ET
-.36 .15 .58 rg BT /B 13 Tf 36 281 Td (6    Contribution / order) Tj ET
-.09 .09 .16 rg BT /B 10 Tf 36 259 Td (Night -Rs. 21.52177 / day Rs. 97.17428) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 243 Td (SELECT band, avg\(cm\) AS contribution FROM post GROUP BY band ORDER BY band) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 36 690 Td (After importing the CSVs, run mysql/prepare.sql and answers.sql in the same MySQL 8 session.) Tj ET
+.36 .15 .58 rg BT /B 13 Tf 36 661 Td (1 Delivered / all weeks) Tj ET
+.09 .09 .16 rg BT /B 10 Tf 36 641 Td (316,981) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 624 Td (SELECT COUNT\(*\) AS delivered FROM z_delivered;) Tj ET
+.36 .15 .58 rg BT /B 13 Tf 36 597 Td (2 Net GMV / ranked) Tj ET
+.09 .09 .16 rg BT /B 10 Tf 36 577 Td (Bengaluru Rs. 32123771.74 / Mumbai Rs. 29164027.49 / Gurugram Rs. 17017372.66 /) Tj ET
+.09 .09 .16 rg BT /B 10 Tf 36 563 Td (Hyderabad Rs. 16815852.52) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 546 Td (SELECT city, ROUND\(SUM\(net_gmv\),2\) AS net_gmv_inr, RANK\(\) OVER \(ORDER BY SUM\(net_gmv\) DESC\)) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 533 Td (AS city_rank FROM z_post GROUP BY city ORDER BY city_rank;) Tj ET
+.36 .15 .58 rg BT /B 13 Tf 36 506 Td (3 Night share) Tj ET
+.09 .09 .16 rg BT /B 10 Tf 36 486 Td (16.89039%) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 469 Td (SELECT ROUND\(100.000000 * SUM\(CASE WHEN band='Night' THEN 1 ELSE 0 END\) / COUNT\(*\),8\) AS) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 456 Td (night_pct FROM z_post;) Tj ET
+.36 .15 .58 rg BT /B 13 Tf 36 429 Td (4 AOV) Tj ET
+.09 .09 .16 rg BT /B 10 Tf 36 409 Td (Night Rs. 475.076 / day Rs. 575.301) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 392 Td (SELECT band, ROUND\(AVG\(CAST\(gmv AS DECIMAL\(18,8\)\)\),8\) AS aov FROM z_post GROUP BY band ORDER) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 379 Td (BY band;) Tj ET
+.36 .15 .58 rg BT /B 13 Tf 36 352 Td (5 On time) Tj ET
+.09 .09 .16 rg BT /B 10 Tf 36 332 Td (Night 80.3122% / day 66.5840%) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 315 Td (SELECT band, ROUND\(100.000000 * SUM\(on_time\)/COUNT\(*\),8\) AS on_time_pct FROM z_post GROUP BY) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 302 Td (band ORDER BY band;) Tj ET
+.36 .15 .58 rg BT /B 13 Tf 36 275 Td (6 Contribution / order) Tj ET
+.09 .09 .16 rg BT /B 10 Tf 36 255 Td (Night -Rs. 21.52177 / day Rs. 97.17428) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 238 Td (SELECT band, ROUND\(\(SUM\(variable_cm\) - CASE WHEN band='Night' THEN \(SELECT SUM\(fixed_cost\)) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 225 Td (FROM z_fixed\) ELSE 0 END\) / COUNT\(*\),8\) AS cm_per_order FROM z_post GROUP BY band ORDER BY) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 212 Td (band;) Tj ET
 endstream
 endobj
 18 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R /M 5 0 R >> >> /Contents 19 0 R >>
 endobj
 19 0 obj
-<< /Length 2676 >>
+<< /Length 3122 >>
 stream
 .09 .09 .16 rg 0 766 595 76 re f
 .68 .4 .92 rg 0 762 595 4 re f
 1 1 1 rg BT /B 15 Tf 36 808 Td (ZIPPTO    /    NIGHT OWL) Tj ET
 .86 .77 .99 rg BT /R 10 Tf 36 786 Td (The city sleeps. The data speaks.) Tj ET
-1 1 1 rg BT /B 10 Tf 405 798 Td (07   /   DUCKDB) Tj ET
+1 1 1 rg BT /B 10 Tf 405 798 Td (07   /   MYSQL 8) Tj ET
 .09 .09 .16 rg BT /B 22 Tf 36 723 Td (Business questions 7 to 12) Tj ET
 .09 .09 .16 rg BT /R 9 Tf 36 28 Td (Narendra Jogi     /     India AI Open      +      Data Analyst Build) Tj ET
 .36 .15 .58 rg BT /B 10 Tf 508 28 Td (07   /   07) Tj ET
 .84 .82 .9 rg 36 49 523 1 re f
-.09 .09 .16 rg BT /R 10 Tf 36 692 Td (The app registers raw events as raw, deliveries as d, launch deliveries as post, the midnight) Tj ET
-.09 .09 .16 rg BT /R 10 Tf 36 678 Td (subset as nights and the assignment-level table as users. All changes to the input should) Tj ET
-.09 .09 .16 rg BT /R 10 Tf 36 664 Td (flow through the app before rerunning these queries.) Tj ET
-.36 .15 .58 rg BT /B 13 Tf 36 638 Td (7    Lowest night CM) Tj ET
-.09 .09 .16 rg BT /B 10 Tf 36 616 Td (Hyderabad -Rs. 52.14) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 600 Td (SELECT city, avg\(cm\) AS margin FROM nights GROUP BY city ORDER BY margin LIMIT 1) Tj ET
-.36 .15 .58 rg BT /B 13 Tf 36 572 Td (8    Night repeat) Tj ET
-.09 .09 .16 rg BT /B 10 Tf 36 550 Td (7,687 / 8,968 = 85.7159%) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 534 Td (SELECT 100.0*count\(*\) FILTER\(WHERE n>=2\)/count\(*\) AS repeat_pct FROM users WHERE n>0) Tj ET
-.36 .15 .58 rg BT /B 13 Tf 36 506 Td (9    Refund / GMV) Tj ET
-.09 .09 .16 rg BT /B 10 Tf 36 484 Td (Night 2.7188% / Day 1.8104%) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 468 Td (SELECT band, 100*sum\(refund\)/sum\(gmv\) AS refund_pct FROM post GROUP BY band ORDER BY band) Tj ET
-.36 .15 .58 rg BT /B 13 Tf 36 440 Td (10    Duplicate rows) Tj ET
-.09 .09 .16 rg BT /B 10 Tf 36 418 Td (3,702) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 402 Td (SELECT count\(*\)-count\(DISTINCT order_id\) AS duplicates FROM raw) Tj ET
-.36 .15 .58 rg BT /B 13 Tf 36 374 Td (11    UTC rows) Tj ET
-.09 .09 .16 rg BT /B 10 Tf 36 352 Td (102,224) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 336 Td (SELECT count\(*\) AS utc_count FROM raw WHERE right\(created_at,1\)='Z') Tj ET
-.36 .15 .58 rg BT /B 13 Tf 36 308 Td (12    Orders per assigned user) Tj ET
-.09 .09 .16 rg BT /B 10 Tf 36 286 Td (Free 0.74671 / control 0.65013 / lift 14.855%) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 270 Td (WITH a AS \(SELECT avg\(n\) FILTER\(WHERE experiment_group='free_delivery'\) AS waived, avg\(n\)) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 257 Td (FILTER\(WHERE experiment_group='control'\) AS paid FROM users\) SELECT *,100*\(waived/paid-1\) AS) Tj ET
-.09 .09 .16 rg BT /M 9 Tf 36 244 Td (lift_pct FROM a) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 36 690 Td (After importing the CSVs, run mysql/prepare.sql and answers.sql in the same MySQL 8 session.) Tj ET
+.36 .15 .58 rg BT /B 13 Tf 36 661 Td (7 Lowest night CM) Tj ET
+.09 .09 .16 rg BT /B 10 Tf 36 641 Td (Hyderabad -Rs. 52.14) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 624 Td (SELECT p.city, ROUND\(\(SUM\(p.variable_cm\)-f.fixed_cost\)/COUNT\(*\),8\) AS cm_per_order FROM) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 611 Td (z_post AS p JOIN z_fixed AS f ON p.city=f.city WHERE p.band='Night' GROUP BY) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 598 Td (p.city,f.fixed_cost ORDER BY cm_per_order ASC LIMIT 1;) Tj ET
+.36 .15 .58 rg BT /B 13 Tf 36 571 Td (8 Night repeat) Tj ET
+.09 .09 .16 rg BT /B 10 Tf 36 551 Td (7,687 / 8,968 = 85.7159%) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 534 Td (SELECT ROUND\(100.000000 * SUM\(CASE WHEN n>=2 THEN 1 ELSE 0 END\) / COUNT\(*\),8\) AS repeat_pct) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 521 Td (FROM z_users WHERE n>0;) Tj ET
+.36 .15 .58 rg BT /B 13 Tf 36 494 Td (9 Refund / GMV) Tj ET
+.09 .09 .16 rg BT /B 10 Tf 36 474 Td (Night 2.7188% / Day 1.8104%) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 457 Td (SELECT band, ROUND\(100.000000 * SUM\(refund\)/NULLIF\(SUM\(gmv\),0\),8\) AS refund_pct FROM z_post) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 444 Td (GROUP BY band ORDER BY band;) Tj ET
+.36 .15 .58 rg BT /B 13 Tf 36 417 Td (10 Duplicate rows) Tj ET
+.09 .09 .16 rg BT /B 10 Tf 36 397 Td (3,702) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 380 Td (SELECT COUNT\(*\)-COUNT\(DISTINCT order_id\) AS duplicates FROM orders;) Tj ET
+.36 .15 .58 rg BT /B 13 Tf 36 353 Td (11 UTC rows) Tj ET
+.09 .09 .16 rg BT /B 10 Tf 36 333 Td (102,224) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 316 Td (SELECT COUNT\(*\) AS utc_rows FROM orders WHERE RIGHT\(TRIM\(created_at\),1\)='Z';) Tj ET
+.36 .15 .58 rg BT /B 13 Tf 36 289 Td (12 Orders per assigned user) Tj ET
+.09 .09 .16 rg BT /B 10 Tf 36 269 Td (Free 0.74671 / control 0.65013 / lift 14.855%) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 252 Td (WITH rates AS \( SELECT AVG\(CASE WHEN experiment_group='free_delivery' THEN CAST\(n AS) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 239 Td (DECIMAL\(18,10\)\) END\) AS free_rate, AVG\(CASE WHEN experiment_group='control' THEN CAST\(n AS) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 226 Td (DECIMAL\(18,10\)\) END\) AS paid_rate FROM z_users \) SELECT ROUND\(free_rate,8\) AS) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 213 Td (free_orders_per_user, ROUND\(paid_rate,8\) AS control_orders_per_user,) Tj ET
+.09 .09 .16 rg BT /M 9 Tf 36 200 Td (ROUND\(100*\(free_rate/NULLIF\(paid_rate,0\)-1\),8\) AS lift_pct FROM rates;) Tj ET
 endstream
 endobj
 xref
@@ -611,10 +618,10 @@ xref
 0000025523 00000 n 
 0000030541 00000 n 
 0000030686 00000 n 
-0000033380 00000 n 
-0000033525 00000 n 
+0000033606 00000 n 
+0000033751 00000 n 
 trailer
 << /Root 1 0 R /Size 20 >>
 startxref
-36253
+36925
 %%EOF

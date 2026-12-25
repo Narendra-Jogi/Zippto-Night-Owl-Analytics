@@ -112,21 +112,21 @@ The first three checks overlap. After normalizing local time and service city an
 
 AI assisted with the analysis code, statistical checks, SQL, dashboard and writing. An early AI check inferred ₹25 for every control purchase and ₹0 for every free purchase across both shifts. That was wrong for daytime. Summing recorded fees gave ₹21,65,745 across 144,383 day deliveries, exactly ₹15 each on average. The analysis uses recorded fees, and the ₹25 scenario is restricted to nights. A separate pass over the source rows checked duplicate agreement, parent links and night fees. The app compares all 12 SQL outputs with those independent calculations on startup.
 
-## Answer table  |  DuckDB
+## Answer table  |  MySQL 8
 
-The app registers raw events as raw, deliveries as d, launch deliveries as post, the midnight subset as nights and the assignment-level table as users. All changes to the input should flow through the app before rerunning these queries.
+Use mysql/schema.sql to create the tables. Import the four CSVs, then run mysql/prepare.sql and answers.sql in one MySQL Workbench session. The dashboard executes the same 12 queries locally against equivalent tables.
 
 | # | Question | Answer | SQL |
 | --- | --- | --- | --- |
-| 1 | Delivered · all weeks | 316,981 | `SELECT count(*) AS delivered FROM d` |
-| 2 | Net GMV · ranked | Bengaluru ₹32123771.74 · Mumbai ₹29164027.49 · Gurugram ₹17017372.66 · Hyderabad ₹16815852.52 | `SELECT city, round(sum(net),2) AS net_gmv, rank() OVER(ORDER BY sum(net) DESC) AS city_rank FROM post GROUP BY city ORDER BY city_rank` |
-| 3 | Night share | 16.89039% | `SELECT 100.0*count(*) FILTER(WHERE band='Night')/count(*) AS night_pct FROM post` |
-| 4 | AOV | Night ₹475.076 · day ₹575.301 | `SELECT band, avg(gmv) AS aov FROM post GROUP BY band ORDER BY band` |
-| 5 | On time | Night 80.3122% · day 66.5840% | `SELECT band, 100*avg(ontime) AS on_time_pct FROM post GROUP BY band ORDER BY band` |
-| 6 | Contribution / order | Night −₹21.52177 · day ₹97.17428 | `SELECT band, avg(cm) AS contribution FROM post GROUP BY band ORDER BY band` |
-| 7 | Lowest night CM | Hyderabad −₹52.14 | `SELECT city, avg(cm) AS margin FROM nights GROUP BY city ORDER BY margin LIMIT 1` |
-| 8 | Night repeat | 7,687 / 8,968 = 85.7159% | `SELECT 100.0*count(*) FILTER(WHERE n>=2)/count(*) AS repeat_pct FROM users WHERE n>0` |
-| 9 | Refund / GMV | Night 2.7188% · Day 1.8104% | `SELECT band, 100*sum(refund)/sum(gmv) AS refund_pct FROM post GROUP BY band ORDER BY band` |
-| 10 | Duplicate rows | 3,702 | `SELECT count(*)-count(DISTINCT order_id) AS duplicates FROM raw` |
-| 11 | UTC rows | 102,224 | `SELECT count(*) AS utc_count FROM raw WHERE right(created_at,1)='Z'` |
-| 12 | Orders per assigned user | Free 0.74671 · control 0.65013 · lift 14.855% | `WITH a AS (SELECT avg(n) FILTER(WHERE experiment_group='free_delivery') AS waived, avg(n) FILTER(WHERE experiment_group='control') AS paid FROM users) SELECT *,100*(waived/paid-1) AS lift_pct FROM a` |
+| 1 | Delivered · all weeks | 316,981 | `SELECT COUNT(*) AS delivered FROM z_delivered` |
+| 2 | Net GMV · ranked | Bengaluru ₹32123771.74 · Mumbai ₹29164027.49 · Gurugram ₹17017372.66 · Hyderabad ₹16815852.52 | `SELECT city, ROUND(SUM(net_gmv),2) AS net_gmv_inr, RANK() OVER (ORDER BY SUM(net_gmv) DESC) AS city_rank FROM z_post GROUP BY city ORDER BY city_rank` |
+| 3 | Night share | 16.89039% | `SELECT ROUND(100.000000 * SUM(CASE WHEN band='Night' THEN 1 ELSE 0 END) / COUNT(*),8) AS night_pct FROM z_post` |
+| 4 | AOV | Night ₹475.076 · day ₹575.301 | `SELECT band, ROUND(AVG(CAST(gmv AS DECIMAL(18,8))),8) AS aov FROM z_post GROUP BY band ORDER BY band` |
+| 5 | On time | Night 80.3122% · day 66.5840% | `SELECT band, ROUND(100.000000 * SUM(on_time)/COUNT(*),8) AS on_time_pct FROM z_post GROUP BY band ORDER BY band` |
+| 6 | Contribution / order | Night −₹21.52177 · day ₹97.17428 | `SELECT band, ROUND((SUM(variable_cm) - CASE WHEN band='Night' THEN (SELECT SUM(fixed_cost) FROM z_fixed) ELSE 0 END) / COUNT(*),8) AS cm_per_order FROM z_post GROUP BY band ORDER BY band` |
+| 7 | Lowest night CM | Hyderabad −₹52.14 | `SELECT p.city, ROUND((SUM(p.variable_cm)-f.fixed_cost)/COUNT(*),8) AS cm_per_order FROM z_post AS p JOIN z_fixed AS f ON p.city=f.city WHERE p.band='Night' GROUP BY p.city,f.fixed_cost ORDER BY cm_per_order ASC LIMIT 1` |
+| 8 | Night repeat | 7,687 / 8,968 = 85.7159% | `SELECT ROUND(100.000000 * SUM(CASE WHEN n>=2 THEN 1 ELSE 0 END) / COUNT(*),8) AS repeat_pct FROM z_users WHERE n>0` |
+| 9 | Refund / GMV | Night 2.7188% · Day 1.8104% | `SELECT band, ROUND(100.000000 * SUM(refund)/NULLIF(SUM(gmv),0),8) AS refund_pct FROM z_post GROUP BY band ORDER BY band` |
+| 10 | Duplicate rows | 3,702 | `SELECT COUNT(*)-COUNT(DISTINCT order_id) AS duplicates FROM orders` |
+| 11 | UTC rows | 102,224 | `SELECT COUNT(*) AS utc_rows FROM orders WHERE RIGHT(TRIM(created_at),1)='Z'` |
+| 12 | Orders per assigned user | Free 0.74671 · control 0.65013 · lift 14.855% | `WITH rates AS ( SELECT AVG(CASE WHEN experiment_group='free_delivery' THEN CAST(n AS DECIMAL(18,10)) END) AS free_rate, AVG(CASE WHEN experiment_group='control' THEN CAST(n AS DECIMAL(18,10)) END) AS paid_rate FROM z_users ) SELECT ROUND(free_rate,8) AS free_orders_per_user, ROUND(paid_rate,8) AS control_orders_per_user, ROUND(100*(free_rate/NULLIF(paid_rate,0)-1),8) AS lift_pct FROM rates` |

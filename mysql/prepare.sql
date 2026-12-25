@@ -33,7 +33,7 @@ CREATE TEMPORARY TABLE z_refunds AS
 SELECT CAST(REGEXP_REPLACE(order_id,'-R$','') AS CHAR(40)) AS parent_id, SUM(-gmv) AS refund
 FROM z_events
 WHERE status='REFUNDED' AND test_flag IN ('false','0')
-GROUP BY REGEXP_REPLACE(order_id,'-R$','');
+GROUP BY parent_id;
 CREATE INDEX idx_parent ON z_refunds(parent_id);
 
 CREATE TEMPORARY TABLE z_delivered AS

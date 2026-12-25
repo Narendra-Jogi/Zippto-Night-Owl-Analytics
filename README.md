@@ -1,6 +1,6 @@
 ![Zippto Night Owl · The city sleeps. The data speaks. Across four cities, 16 stores delivered 29,343 orders in 56 nights.](assets/after-midnight.svg)
 
-**[Open interactive dashboard](https://zippto-by-narendra.streamlit.app/)** · [CFO report (PDF)](Report.pdf) · [Read online](Report.md) · [12 SQL queries](answers.sql) · [Streamlit source](app.py) · [Test runs](https://github.com/Narendra-Jogi/Zippto-Night-Owl-Analytics/actions)
+**[Open interactive dashboard](https://zippto-by-narendra.streamlit.app/)** · [CFO report (PDF)](Report.pdf) · [Read online](Report.md) · [12 MySQL queries](answers.sql) · [Streamlit source](app.py) · [Test runs](https://github.com/Narendra-Jogi/Zippto-Night-Owl-Analytics/actions)
 
 # Who orders groceries at midnight?
 
@@ -106,6 +106,15 @@ Before deduplication, 102,224 UTC timestamps were converted to IST and 102,359 c
 
 </details>
 
+## Run the 12 queries in MySQL Workbench
+
+1. Extract the [original v1.1 dataset](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip). Run [mysql/schema.sql](mysql/schema.sql) once on a MySQL 8 server. It creates a fresh database named `zippto_practice_v11`.
+2. Use the Table Data Import Wizard to import `orders.csv`, `stores.csv`, `cost_rider_by_hour.csv` and `experiment_assignment.csv` into their matching existing tables. Keep timestamps as text. The cost sheet supplies the 22% margin, ₹7 packaging charge and ₹2,300 nightly shift cost.
+3. Run [mysql/prepare.sql](mysql/prepare.sql) and check the intermediate counts. Keep this connection open. If you reconnect, run the preparation script again to recreate the temporary tables.
+4. Run [answers.sql](answers.sql) in the same session. Compare the 12 result sets with the [answer table](Report.md). The report rounds figures for display.
+
+[Automated verification](verify_mysql.py) loads the CSVs into a disposable MySQL 8 database. It compares all 12 results with the dashboard and the independently calculated reference values. No customer-level records are committed.
+
 <details>
 <summary><strong>Run the Streamlit app locally</strong></summary>
 
@@ -117,11 +126,11 @@ python smoke_test.py
 python -m streamlit run app.py
 ```
 
-The [analysis engine](engine.py) reads the organizer’s ZIP directly or uses a local copy named `zippto_night_owl_v1.1.zip`. The app checks all 12 DuckDB results before rendering. Use **Overview** to explore a city and store, **Unit economics** to test a price change, and **Data quality** to inspect each query. **Ask Owl** supports rule-based metric questions.
+The [analysis engine](engine.py) reads the organizer’s ZIP directly or uses a local copy named `zippto_night_owl_v1.1.zip`. Streamlit runs the shared MySQL-compatible SELECT statements locally with DuckDB over equivalent pandas tables. It checks all 12 results before rendering and needs no MySQL server or credentials. Use **Overview** to explore a city and store, **Unit economics** to test a price change, and **Data quality** to inspect each query. **Ask Owl** supports rule-based metric questions.
 
 </details>
 
 ---
 
 **[Narendra Jogi](https://github.com/Narendra-Jogi)** · India AI Open · Data Analyst (Gen AI)  
-Python · pandas · DuckDB SQL · Plotly · Streamlit
+MySQL 8 · Python · pandas · Plotly · Streamlit
