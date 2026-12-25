@@ -1,0 +1,132 @@
+**NARENDRA JOGI  /  INDIA AI OPEN  /  DATA ANALYST • BUILD**
+
+## CFO memo  |  Stop blanket waivers. Test paid nights in Bengaluru.
+
+**Decision requested**  Freeze expansion. Keep one paid pilot in Bengaluru and test Mumbai’s SMUM02 separately. Rework the staffing model before committing to further nights in Hyderabad or Gurugram.
+
+**1 · The current network loses ₹6.32 lakh in eight weeks.** Each night delivery left ₹48.71 after goods, rider and packaging economics. Staffing absorbed ₹70.23. Only SBEN01 earned a surplus, just ₹637 over 56 shifts.
+
+**2 · Free delivery bought orders at a loss.** The waiver increased night frequency by 14.85% while reducing contribution before staffing by ₹12.48 per assigned customer. The 95% interval implies a loss of ₹10.80 to ₹14.16. By week eight the frequency advantage had almost disappeared.
+
+**3 · Pricing cannot rescue every market.** Even at ₹25 on every order and unchanged demand, the network would still lose ₹2.38 lakh. Bengaluru could absorb an 18% volume decline. Hyderabad needs 62% more volume at the same mix.
+
+**Risk and next decision**  Customers may shift to daytime or nearby stores. Randomize matched catchments to paid nights or midnight closure for eight weeks. Track all-day contribution per eligible customer, cancellations and on-time delivery. Expand only if contribution improves with a positive lower confidence bound and service holds. The original trial tested the fee only.
+
+## Where a paid shift can work
+
+For each store, replace the observed fee with ₹25 and hold merchandise mix, rider rates and staffing constant. Divide fixed expense by this projected variable contribution. The result is the share of current orders needed to break even. Values above 100% require growth.
+
+| Market | Night orders | Actual CM/order | Volume needed | CM at 90% retention |
+| --- | --- | --- | --- | --- |
+| Bengaluru | 10070 | -1.77 | 81.7% | 52573 |
+| Mumbai | 8973 | -9.41 | 93.1% | -17114 |
+| Gurugram | 5239 | -50.65 | 160.4% | -226147 |
+| Hyderabad | 5061 | -52.14 | 162.2% | -229289 |
+
+At 90% retention, all four Bengaluru stores and only SMUM02 in Mumbai cover staffing. SMUM02 needs 88.2%. The other Mumbai sites need 93.8% to 96.7%. This scenario assumes customers who leave have average baskets. It is a threshold calculation, not a demand prediction.
+
+### Contribution bridge · ₹ per delivery
+
+| City | Shift | Basket | Discount | Fee | Revenue | Rider | Pack | Store | CM |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Bengaluru | Night | 477.32 | 10.74 | 11.75 | 114.39 | 58.00 | 7.00 | 51.16 | -1.77 |
+| Bengaluru | Day | 574.42 | 11.70 | 15.00 | 138.80 | 34.81 | 7.00 | 0.00 | 96.98 |
+| Mumbai | Night | 472.94 | 10.77 | 11.33 | 113.01 | 58.00 | 7.00 | 57.42 | -9.41 |
+| Mumbai | Day | 575.08 | 11.62 | 15.00 | 138.96 | 34.82 | 7.00 | 0.00 | 97.14 |
+| Gurugram | Night | 471.39 | 10.92 | 11.38 | 112.68 | 58.00 | 7.00 | 98.34 | -50.65 |
+| Gurugram | Day | 577.50 | 11.88 | 15.00 | 139.44 | 34.81 | 7.00 | 0.00 | 97.63 |
+| Hyderabad | Night | 478.21 | 11.08 | 11.89 | 114.65 | 58.00 | 7.00 | 101.80 | -52.14 |
+| Hyderabad | Day | 575.15 | 11.80 | 15.00 | 138.94 | 34.80 | 7.00 | 0.00 | 97.14 |
+
+Revenue follows the supplied cost sheet. Take 22% of GMV after discount, add delivery fee, then deduct hourly rider cost and ₹7 packaging. For nights, divide ₹2,300 across deliveries from that store on that date. The grid has 16 × 56 = 896 shifts, all active. Charges reconcile to ₹20,60,800. The app spreads any idle shift cost across the same store’s active deliveries for the period.
+
+Refunds reduce net GMV. If they also reduce the merchandise revenue base, night CM falls to −₹24.36 and day CM to ₹94.88. The decision holds.
+
+## Did the offer change purchasing?
+
+The 42,000 assignments include every nonbuyer. Control recorded 13,589 night orders among 20,902 people. Free recorded 15,754 among 21,098. The split is 50.23% free, about 0.96 standard deviations from half. Every delivered night fee agreed with assignment.
+
+| Home city | Control | Free |
+| --- | --- | --- |
+| Mumbai | 6254 | 6387 |
+| Bengaluru | 7119 | 7255 |
+| Hyderabad | 3731 | 3727 |
+| Gurugram | 3798 | 3729 |
+
+Signup age was about three days lower in the free arm, with a confidence interval excluding zero. Pre-launch order frequency was similar. Check age-adjusted estimates before making a rollout decision. Balance on observed attributes cannot exclude interference through shared delivery capacity.
+
+| Outcome | Paid | Free | Gap | 95% interval | p |
+| --- | --- | --- | --- | --- | --- |
+| Prior orders | 3.4141 | 3.4076 | -0.0066 | -0.0648 to 0.0517 | 0.826 |
+| Signup age (days) | 256.5688 | 253.6172 | -2.9516 | -5.1614 to -0.7419 | 0.009 |
+| Conversion (%) | 21.1750 | 21.5281 | 0.3531 | -0.4307 to 1.1369 | 0.377 |
+| Orders per user | 0.6501 | 0.7467 | 0.0966 | 0.0670 to 0.1262 | <0.001 |
+| AOV | 474.5427 | 475.5359 | 0.9932 | -4.2066 to 6.1930 | 0.708 |
+| CM per order | -8.3149 | -32.9137 | -24.5987 | -26.1694 to -23.0281 | <0.001 |
+| CM per user | -5.4058 | -24.5768 | -19.1711 | -20.4999 to -17.8422 | <0.001 |
+| Variable CM per user | 40.2984 | 27.8210 | -12.4774 | -14.1554 to -10.7994 | <0.001 |
+| Day orders per user | 3.4213 | 3.4539 | 0.0326 | -0.0260 to 0.0912 | 0.275 |
+| Late − early weekly | 0.0013 | -0.0106 | -0.0119 | -0.0159 to -0.0079 | <0.001 |
+
+Free minus control. Conversion means at least one night delivery. Its difference is in percentage points. Two-sided normal tests use independent user-level variances and pointwise 95% intervals. For AOV and CM per order, divide arm totals and estimate uncertainty from each user’s numerator less the ratio times order count, scaled by mean orders. Buyer composition can change. Allocated staffing is shared, so use variable CM per assigned user for the fee decision.
+
+### Weekly frequency per 1,000 assigned customers
+
+| Week | Paid | Free | Lift in orders | 95% interval |
+| --- | --- | --- | --- | --- |
+| 1 | 79.37 | 108.40 | 29.03 | 22.24 to 35.82 |
+| 2 | 78.89 | 100.34 | 21.45 | 14.91 to 27.99 |
+| 3 | 85.11 | 95.36 | 10.25 | 3.65 to 16.85 |
+| 4 | 79.04 | 90.44 | 11.40 | 5.11 to 17.69 |
+| 5 | 80.14 | 88.30 | 8.17 | 1.85 to 14.48 |
+| 6 | 81.48 | 91.67 | 10.19 | 3.81 to 16.57 |
+| 7 | 81.86 | 87.97 | 6.11 | -0.31 to 12.53 |
+| 8 | 84.25 | 84.23 | -0.02 | -6.32 to 6.27 |
+
+The weekly gap shrank by 11.92 orders per 1,000 users between the first and last four weeks. The comparison uses each person’s change in weekly average. This supports fading lift. It cannot identify why the effect faded or establish a permanent zero effect.
+
+## Daytime activity and demand outlook
+
+Night buyers averaged 3.454 daytime orders before launch and 3.439 afterward. Other users went from 3.399 to 3.437. These groups self-select. The randomized estimate of 0.033 extra daytime orders per assigned user also includes zero in its interval.
+
+Weekly night volume was 3,946, 3,766, 3,791, 3,560, 3,538, 3,637, 3,567 and 3,538. Predicting weeks 5–8 successively from earlier weeks gave mean absolute errors of 55, 77.5 and 89.1 for trailing windows of one, two and four weeks. The shortest window won.
+
+**Base forecast**  3,538 orders in each week starting 23 Nov, 30 Nov, 7 Dec and 14 Dec 2026. Total 14,152. Four one-step tests cannot validate a four-week horizon. Reforecast if fees or coverage change.
+
+## Audit trail  |  3 August to 22 November 2026
+
+| Check | Before | Affected | After | Action |
+| --- | --- | --- | --- | --- |
+| UTC | 340,249 | 102,224 | 340,249 | Add 330 minutes only to Z timestamps |
+| Service city | 340,249 | 102,359 | 340,249 | Map store ID to canonical city |
+| Home city | 340,249 | 917 | 340,249 | Keep separate for balance |
+| Duplicate IDs | 340,249 | 3,702 | 336,547 | Keep one normalized event |
+| Test flags | 336,547 | 900 | 335,647 | Exclude |
+| Cancellations | 335,647 | 8,661 | 326,986 | Exclude |
+| Refund events | 326,986 | 10,005 | 316,981 | Attach amounts to parent |
+| Launch window | 316,981 | 143,255 | 173,726 | Keep from 28 Sep IST |
+
+The first three checks overlap. After normalizing local time and service city and ignoring source labels, zero duplicate IDs conflicted. Delivered store and rider cities agreed. Remove the trailing -R to attach negative events to the original sale. Zero unmatched refunds. Leave unused promo codes blank. Use placement time from 00:00 inclusive to 04:00 exclusive. Delivery at the promised minute counts as on time.
+
+### AI judgment
+
+AI assisted with the analysis code, statistical checks, SQL, dashboard and writing. An early AI check inferred ₹25 for every control purchase and ₹0 for every free purchase across both shifts. That was wrong for daytime. Summing recorded fees gave ₹21,65,745 across 144,383 day deliveries, exactly ₹15 each on average. The analysis uses recorded fees, and the ₹25 scenario is restricted to nights. A separate pass over the source rows checked duplicate agreement, parent links and night fees. The app compares all 12 SQL outputs with those independent calculations on startup.
+
+## Answer table  |  DuckDB
+
+The app registers raw events as raw, deliveries as d, launch deliveries as post, the midnight subset as nights and the assignment-level table as users. All changes to the input should flow through the app before rerunning these queries.
+
+| # | Question | Answer | SQL |
+| --- | --- | --- | --- |
+| 1 | Delivered · all weeks | 316,981 | `SELECT count(*) AS delivered FROM d` |
+| 2 | Net GMV · ranked | Bengaluru ₹32123771.74 · Mumbai ₹29164027.49 · Gurugram ₹17017372.66 · Hyderabad ₹16815852.52 | `SELECT city, round(sum(net),2) AS net_gmv, rank() OVER(ORDER BY sum(net) DESC) AS city_rank FROM post GROUP BY city ORDER BY city_rank` |
+| 3 | Night share | 16.89039% | `SELECT 100.0*count(*) FILTER(WHERE band='Night')/count(*) AS night_pct FROM post` |
+| 4 | AOV | Night ₹475.076 · day ₹575.301 | `SELECT band, avg(gmv) AS aov FROM post GROUP BY band ORDER BY band` |
+| 5 | On time | Night 80.3122% · day 66.5840% | `SELECT band, 100*avg(ontime) AS on_time_pct FROM post GROUP BY band ORDER BY band` |
+| 6 | Contribution / order | Night −₹21.52177 · day ₹97.17428 | `SELECT band, avg(cm) AS contribution FROM post GROUP BY band ORDER BY band` |
+| 7 | Lowest night CM | Hyderabad −₹52.14 | `SELECT city, avg(cm) AS margin FROM nights GROUP BY city ORDER BY margin LIMIT 1` |
+| 8 | Night repeat | 7,687 / 8,968 = 85.7159% | `SELECT 100.0*count(*) FILTER(WHERE n>=2)/count(*) AS repeat_pct FROM users WHERE n>0` |
+| 9 | Refund / GMV | Night 2.7188% · Day 1.8104% | `SELECT band, 100*sum(refund)/sum(gmv) AS refund_pct FROM post GROUP BY band ORDER BY band` |
+| 10 | Duplicate rows | 3,702 | `SELECT count(*)-count(DISTINCT order_id) AS duplicates FROM raw` |
+| 11 | UTC rows | 102,224 | `SELECT count(*) AS utc_count FROM raw WHERE right(created_at,1)='Z'` |
+| 12 | Orders per assigned user | Free 0.74671 · control 0.65013 · lift 14.855% | `WITH a AS (SELECT avg(n) FILTER(WHERE experiment_group='free_delivery') AS waived, avg(n) FILTER(WHERE experiment_group='control') AS paid FROM users) SELECT *,100*(waived/paid-1) AS lift_pct FROM a` |

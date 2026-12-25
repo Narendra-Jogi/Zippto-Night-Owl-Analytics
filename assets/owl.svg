@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100" width="300" height="100"><g transform="translate(5 7) scale(.9)">
+<path fill="#b361ff" d="M4 0L21 11H55L72 0L67 26L76 39L61 72L38 94L9 69L0 39L9 26Z"/>
+<path fill="#150e20" d="M7 17L38 36L69 17L62 45H14Z"/>
+<path fill="#f6eaff" d="M15 26L31 36Q15 42 15 26M61 26L45 36Q61 42 61 26M34 38H42L38 46Z"/>
+<path fill="#f1e0ff" d="M14 48H71L30 78L66 68L59 80H0L39 57H7Z"/>
+</g><g font-family="DejaVu Sans,sans-serif" font-weight="bold" transform="translate(94 0) skewX(-9)"><text y="55" font-size="50" fill="#f2dcff">Zippto</text><text x="4" y="85" font-size="22" letter-spacing="4" fill="#bf80ff">NIGHT OWL</text></g></svg>
