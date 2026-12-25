@@ -106,6 +106,16 @@ Before deduplication, 102,224 UTC timestamps were converted to IST and 102,359 c
 
 </details>
 
+## Who kept ordering after midnight?
+
+**Cohort retention** follows buyers from their first night order. Of the 8,793 buyers we could observe the following week, 2,870 returned that week (**32.64%**). The broader 85.72% repeat rate includes second orders in the same week or any later week.
+
+**Customer segments** groups all 42,000 assigned users by night activity. Just 2,278 ordered in four or more weeks, yet they placed **41.30% of night orders**. Later arrivals had less time to qualify.
+
+**Store rankings** compares contribution after 56 nights of staffing, including empty nights. Only **SBEN01** in Bengaluru finished above zero, earning ₹636.62. It averaged 46.21 orders per night against 45.99 needed to break even at the observed order mix. Closing a store may leave some costs in place.
+
+Each view in the [live dashboard](https://zippto-by-narendra.streamlit.app/) includes a summary CSV download. To reproduce these results, run [mysql/insights.sql](mysql/insights.sql) in the same MySQL 8 session after [mysql/prepare.sql](mysql/prepare.sql).
+
 ## Run the 12 queries in MySQL Workbench
 
 1. Extract the [original v1.1 dataset](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip). Run [mysql/schema.sql](mysql/schema.sql) once on a MySQL 8 server. It creates a fresh database named `zippto_practice_v11`.

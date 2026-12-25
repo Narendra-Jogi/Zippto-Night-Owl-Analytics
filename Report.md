@@ -130,3 +130,14 @@ Use mysql/schema.sql to create the tables. Import the four CSVs, then run mysql/
 | 10 | Duplicate rows | 3,702 | `SELECT COUNT(*)-COUNT(DISTINCT order_id) AS duplicates FROM orders` |
 | 11 | UTC rows | 102,224 | `SELECT COUNT(*) AS utc_rows FROM orders WHERE RIGHT(TRIM(created_at),1)='Z'` |
 | 12 | Orders per assigned user | Free 0.74671 · control 0.65013 · lift 14.855% | `WITH rates AS ( SELECT AVG(CASE WHEN experiment_group='free_delivery' THEN CAST(n AS DECIMAL(18,10)) END) AS free_rate, AVG(CASE WHEN experiment_group='control' THEN CAST(n AS DECIMAL(18,10)) END) AS paid_rate FROM z_users ) SELECT ROUND(free_rate,8) AS free_orders_per_user, ROUND(paid_rate,8) AS control_orders_per_user, ROUND(100*(free_rate/NULLIF(paid_rate,0)-1),8) AS lift_pct FROM rates` |
+
+## Who kept ordering after midnight?
+
+**Cohort retention** follows buyers from their first night order. Of the 8,793 buyers we could observe the following week, 2,870 returned that week (**32.64%**). The broader 85.72% repeat rate includes second orders in the same week or any later week.
+
+**Customer segments** groups all 42,000 assigned users by night activity. Just 2,278 ordered in four or more weeks, yet they placed **41.30% of night orders**. Later arrivals had less time to qualify.
+
+**Store rankings** compares contribution after 56 nights of staffing, including empty nights. Only **SBEN01** in Bengaluru finished above zero, earning ₹636.62. It averaged 46.21 orders per night against 45.99 needed to break even at the observed order mix. Closing a store may leave some costs in place.
+
+Each view in the [live dashboard](https://zippto-by-narendra.streamlit.app/) includes a summary CSV download. To reproduce these results, run [mysql/insights.sql](mysql/insights.sql) in the same MySQL 8 session after [mysql/prepare.sql](mysql/prepare.sql).
+
