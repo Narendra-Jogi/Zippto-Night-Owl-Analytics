@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="382" viewBox="0 0 1100 382" role="img" aria-labelledby="t d">
+<title id="t">Zippto Night Owl — eight weeks of free delivery</title>
+<desc id="d">Night contribution was negative 6.32 lakh rupees. Extra night orders per thousand assigned customers in the free group versus control by week, rounded: 29, 21, 10, 11, 8, 10, 6, 0.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2=".5"><stop stop-color="#251938"/><stop offset=".65" stop-color="#11111c"/></linearGradient>
+<linearGradient id="area" x2="0" y2="1"><stop stop-color="#b989ff" stop-opacity=".38"/><stop offset="1" stop-color="#b989ff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1100" height="382" rx="20" fill="url(#bg)"/>
+<g font-family="Arial, DejaVu Sans, sans-serif" fill="#f7f3ff">
+<g transform="translate(39 30) scale(.79)">
+<path fill="#b361ff" d="M4 0L21 11H55L72 0L67 26L76 39L61 72L38 94L9 69L0 39L9 26Z"/>
+<path fill="#150e20" d="M7 17L38 36L69 17L62 45H14Z"/>
+<path fill="#f6eaff" d="M15 26L31 36Q15 42 15 26M61 26L45 36Q61 42 61 26M34 38H42L38 46Z"/>
+<path fill="#f1e0ff" d="M14 48H71L30 78L66 68L59 80H0L39 57H7Z"/>
+</g>
+<text x="118" y="63" font-size="34" font-weight="900" font-style="italic">Zippto</text>
+<text x="119" y="91" fill="#cba1ff" font-size="16" font-weight="bold" letter-spacing="4">NIGHT OWL</text>
+<text x="42" y="158" font-size="17" letter-spacing="2" fill="#d3bcf9">NIGHT CONTRIBUTION</text>
+<text x="38" y="230" font-size="66" font-weight="bold" fill="#ffaaa0">−₹6.32 lakh</text>
+<text x="42" y="273" font-size="22">29,343 deliveries at a loss of ₹21.52 each</text>
+<text x="42" y="336" font-size="20" fill="#cab7e4" font-style="italic">The city sleeps. The data speaks.</text>
+<path stroke="#413950" d="M508 40V342"/>
+<text x="552" y="61" font-size="24" font-weight="bold">The free delivery lift faded</text>
+<text x="552" y="93" font-size="17" fill="#c0bdd1">Extra night orders per 1,000 assigned users</text>
+<path d="M600 293h434" stroke="#39374a"/><text x="581" y="299" text-anchor="end" font-size="16" fill="#bcb6cd">0</text><path d="M600 236.5h434" stroke="#39374a"/><text x="581" y="242.5" text-anchor="end" font-size="16" fill="#bcb6cd">10</text><path d="M600 180h434" stroke="#39374a"/><text x="581" y="186" text-anchor="end" font-size="16" fill="#bcb6cd">20</text><path d="M600 123.5h434" stroke="#39374a"/><text x="581" y="129.5" text-anchor="end" font-size="16" fill="#bcb6cd">30</text>
+<path d="M600,128.98049999999998 L662,171.8075 L724,235.0875 L786,228.58999999999997 L848,246.8395 L910,235.4265 L972,258.4785 L1034,293.113V293H600Z" fill="url(#area)"/>
+<polyline points="600,128.98049999999998 662,171.8075 724,235.0875 786,228.58999999999997 848,246.8395 910,235.4265 972,258.4785 1034,293.113" fill="none" stroke="#c397ff" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="600" cy="128.98049999999998" r="5" fill="#ead9ff"/><text x="600" y="329" text-anchor="middle" font-size="16" fill="#d6cee5">W1</text><circle cx="662" cy="171.8075" r="5" fill="#ead9ff"/><text x="662" y="329" text-anchor="middle" font-size="16" fill="#d6cee5">W2</text><circle cx="724" cy="235.0875" r="5" fill="#ead9ff"/><text x="724" y="329" text-anchor="middle" font-size="16" fill="#d6cee5">W3</text><circle cx="786" cy="228.58999999999997" r="5" fill="#ead9ff"/><text x="786" y="329" text-anchor="middle" font-size="16" fill="#d6cee5">W4</text><circle cx="848" cy="246.8395" r="5" fill="#ead9ff"/><text x="848" y="329" text-anchor="middle" font-size="16" fill="#d6cee5">W5</text><circle cx="910" cy="235.4265" r="5" fill="#ead9ff"/><text x="910" y="329" text-anchor="middle" font-size="16" fill="#d6cee5">W6</text><circle cx="972" cy="258.4785" r="5" fill="#ead9ff"/><text x="972" y="329" text-anchor="middle" font-size="16" fill="#d6cee5">W7</text><circle cx="1034" cy="293.113" r="5" fill="#ead9ff"/><text x="1034" y="329" text-anchor="middle" font-size="16" fill="#d6cee5">W8</text>
+</g></svg>
