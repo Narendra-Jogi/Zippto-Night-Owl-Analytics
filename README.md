@@ -1,5 +1,7 @@
 ![Zippto Night Owl · The city sleeps. The data speaks. Across four cities, 16 stores delivered 29,343 orders in 56 nights.](assets/after-midnight.svg)
 
+[Read the CFO memo and analysis](Report.md) · [12 SQL queries](answers.sql) · [Streamlit source](app.py) · [Test runs](https://github.com/Narendra-Jogi/Zippto-Night-Owl-Analytics/actions)
+
 # Who orders groceries at midnight?
 
 At midnight on 28 September 2026, Zippto kept 16 stores open for four extra hours. Customers in Bengaluru, Mumbai, Gurugram and Hyderabad could now order groceries until 4 AM.
@@ -101,6 +103,21 @@ Randomly assign comparable store catchments to **paid night delivery** or **midn
 Before deduplication, 102,224 UTC timestamps were converted to IST and 102,359 city labels were standardized using store IDs. Refunds reduce net GMV and stay linked to the original delivery.
 
 **Launch window** · 28 September through 22 November 2026. Of 173,726 deliveries, 29,343 were placed from midnight up to, but excluding, 04:00 IST.
+
+</details>
+
+<details>
+<summary><strong>Run the Streamlit app locally</strong></summary>
+
+From the project root with Python 3.12, run the following commands.
+
+```sh
+python -m pip install -r requirements.txt
+python smoke_test.py
+python -m streamlit run app.py
+```
+
+The [analysis engine](engine.py) reads the organizer’s ZIP directly or uses a local copy named `zippto_night_owl_v1.1.zip`. The app checks all 12 DuckDB results before rendering. Use **Overview** to explore a city and store, **Unit economics** to test a price change, and **Data quality** to inspect each query. **Ask Owl** supports rule-based metric questions.
 
 </details>
 

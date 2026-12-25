@@ -39,6 +39,7 @@ def build(upload=None):
     assert users.notna().all().all() and pd.to_datetime(users.assigned_at).eq(START).all()
     users["age"] = (START-pd.to_datetime(users.signup_date)).dt.days
     raw = csv("orders")
+    hourly=csv("cost_rider_by_hour").set_index("hour").rider_cost_per_order
     archive.close()
     del upload
     x = raw.copy()
@@ -76,7 +77,7 @@ def build(upload=None):
     post["hour"] = post.local.dt.hour
     post["band"] = np.where(post.hour<4,"Night","Day")
     post["ontime"] = post.delivered_minutes.le(post.promised_minutes).astype(int)
-    post["rider"] = post.hour.map(csv("cost_rider_by_hour").set_index("hour").rider_cost_per_order)
+    post["rider"] = post.hour.map(hourly)
     post["pack"] = pack
     post["revenue"] = rate*(post.gmv-post.discount)+post.delivery_fee
     post["variable"] = post.revenue-post.rider-pack
