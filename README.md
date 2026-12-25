@@ -1,6 +1,6 @@
 ![Zippto Night Owl · The city sleeps. The data speaks. Across four cities, 16 stores delivered 29,343 orders in 56 nights.](assets/after-midnight.svg)
 
-[CFO report (PDF)](Report.pdf) · [Read online](Report.md) · [12 SQL queries](answers.sql) · [Streamlit source](app.py) · [Test runs](https://github.com/Narendra-Jogi/Zippto-Night-Owl-Analytics/actions)
+**[Open interactive dashboard](https://zippto-by-narendra.streamlit.app/)** · [CFO report (PDF)](Report.pdf) · [Read online](Report.md) · [12 SQL queries](answers.sql) · [Streamlit source](app.py) · [Test runs](https://github.com/Narendra-Jogi/Zippto-Night-Owl-Analytics/actions)
 
 # Who orders groceries at midnight?
 
@@ -66,7 +66,7 @@ The scenario assumes the same basket mix, rider rates and staffing. Values above
 
 ![Static overview of 29,343 night deliveries, the contribution calculation and losses by city](assets/night-overview.svg)
 
-*Static preview · Interactive Streamlit deployment pending.*
+[Explore these results in Streamlit](https://zippto-by-narendra.streamlit.app/). Select **Night** and **Bengaluru** to see 10,070 deliveries, then drill down to a store and hour.
 
 | Per delivery | Day | Night |
 | --- | ---: | ---: |
