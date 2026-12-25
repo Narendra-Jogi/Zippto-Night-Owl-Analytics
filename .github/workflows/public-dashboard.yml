@@ -1,0 +1,54 @@
+name: Public dashboard check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/public-dashboard.yml
+permissions: {}
+jobs:
+  signed-out:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - name: Check public access and city filter in a clean Chrome session
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import urlsplit
+          import time
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(channel="chrome",headless=True)
+              page = browser.new_page(viewport={"width":1500,"height":960})
+              page.goto("https://zippto-by-narendra.streamlit.app/",wait_until="domcontentloaded",timeout=90000)
+              deadline=time.monotonic()+145
+              found=False
+              while time.monotonic()<deadline and not found:
+                  for f in page.frames:
+                      try:
+                          body=f.locator('body').inner_text(timeout=2000)
+                          if "29,343" in body and "Delivery performance" in body:
+                              found=True
+                              break
+                          wake=f.get_by_role("button",name="Yes, get this app back up!")
+                          if wake.count() and wake.first.is_visible():
+                              wake.first.click(timeout=3000)
+                      except Exception:
+                          continue
+                  if not found:
+                      page.wait_for_timeout(2000)
+              if not found:
+                  for frame in page.frames:
+                      print(urlsplit(frame.url).hostname,frame.locator("body").inner_text(timeout=5000)[:350])
+                  raise AssertionError("Overview did not load")
+              print("Signed-out overview loaded",flush=True)
+              print(body[:550],flush=True)
+              f.locator('[data-testid="stSelectbox"]').first.click(timeout=15000)
+              f.get_by_role("option",name="Bengaluru",exact=True).first.click(timeout=10000)
+              f.get_by_text("10,070",exact=True).first.wait_for(timeout=30000)
+              print("Bengaluru filter returned 10,070 orders",flush=True)
+              browser.close()
+          PY
