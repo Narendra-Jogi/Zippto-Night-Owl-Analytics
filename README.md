@@ -1,94 +1,80 @@
-<div align="center">
+![Zippto Night Owl — The city sleeps. The data speaks. Night operations lost ₹6.32 lakh. Free delivery’s weekly lift fell from 29 extra orders per 1,000 assigned users to roughly zero.](assets/night-shift.svg)
 
-# 🦉 Zippto Night Owl
+**Decision memo**　／　28 Sep – 22 Nov 2026　／　4 cities　／　16 stores
 
-## Does midnight delivery pay?
+# Should Zippto keep delivering after midnight?
 
-### 🌙 *The city sleeps. The data speaks.*
+**Keep a paid pilot in Bengaluru and stop waiving the fee across all four cities.** Bengaluru can cover its night shift at ₹25 per delivery if it keeps about 82% of current orders. In Hyderabad, even keeping every order would leave a large gap.
 
-![SQL with DuckDB](https://img.shields.io/badge/SQL-DuckDB-8B5CF6?style=for-the-badge)
-![Python and pandas](https://img.shields.io/badge/Python-pandas-7050AB?style=for-the-badge)
-![Dashboard in Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-A855F7?style=for-the-badge)
-![Plotly charts](https://img.shields.io/badge/Charts-Plotly-6554C0?style=for-the-badge)
-![42,000 assigned users](https://img.shields.io/badge/Assigned_users-42%2C000-247568?style=for-the-badge)
+There are two decisions here. The customer experiment tells us what free delivery changed. The store accounts tell us what it costs to stay open.
 
-**[Dashboard preview](#dashboard-preview) · [City results](#city-results) · [Fee experiment](#fee-experiment) · [Data quality](#data-quality)**
+## What ₹25 bought
 
-</div>
+In the first week, customers offered free delivery placed **29 extra night orders per 1,000 people** compared with the paid group. By week eight, the two groups were ordering at almost the same rate.
 
----
+Across all eight weeks, the waiver raised orders per assigned customer by **14.85%**. It also reduced contribution before staffing by **₹12.48 per assigned customer**. The extra orders didn't replace the fees Zippto gave up.
 
-## 🌃 Welcome to the night shift
+> **Did a habit form?** Of the 8,968 night buyers, 7,687 came back for another night order. That 85.72% repeat rate tells us what buyers did. To measure what the waiver changed, we need all 42,000 people randomly assigned, including those who never ordered.
 
-At midnight, 16 Zippto stores across four cities kept their doors open. For eight weeks, half the customers in a randomized trial could order without paying the usual ₹25 night delivery fee.
+<details>
+<summary><strong>Inspect the experiment and confidence intervals</strong></summary>
 
-The Growth team wanted to know whether customers would come back. The CFO wanted to know whether those orders paid for the extra shift.
-
-**85.72% of night buyers ordered again, yet Zippto lost ₹6.32 lakh on night deliveries.** The key was how many orders each store could serve before 4 AM.
-
-> **Recommendation** · End the blanket waiver. Test paid nights in Bengaluru before expanding to more stores.
-
-<a id="dashboard-preview"></a>
-
-## 📊 Dashboard preview
-
-![Night delivery overview showing 29,343 orders, a ₹21.52 loss per order and losses across four cities](assets/night-overview.svg)
-
-*Static preview using the eight weeks since launch. The interactive Streamlit app is pending deployment.*
-
-### Where the money went
-
-| Per delivered order | Day | Night |
-| --- | ---: | ---: |
-| Average basket | ₹575.30 | ₹475.08 |
-| On-time delivery | 66.58% | 80.31% |
-| Refunded share of GMV | 1.81% | 2.72% |
-| **Contribution after costs** | **+₹97.17** | **−₹21.52** |
-
-Each night order brought in **₹113.71** of revenue under the supplied cost rules. After ₹58 for the rider and ₹7 for packaging, ₹48.71 remained to cover staffing. Keeping a store open cost ₹2,300 per night, or **₹70.23 per order** at the observed volume.
-
-The average store handled **32.75 orders per night**. At the same basket mix and fees, it would need about **48 orders** to cover a shift.
-
-<a id="city-results"></a>
-
-## 📍 Which cities could break even?
-
-If every delivery carried a ₹25 fee, how much of today's volume would each city need to keep?
-
-| City | Night orders | Contribution per order | Volume needed at ₹25 |
+| Eight-week outcome | Paid ₹25 | Free | Free minus paid · 95% CI |
 | --- | ---: | ---: | ---: |
-| Bengaluru | 10,070 | −₹1.77 | 81.7% |
-| Mumbai | 8,973 | −₹9.41 | 93.1% |
-| Gurugram | 5,239 | −₹50.65 | 160.4% |
-| Hyderabad | 5,061 | −₹52.14 | 162.2% |
+| Assigned customers | 20,902 | 21,098 | — |
+| Night deliveries | 13,589 | 15,754 | — |
+| Night orders per customer | 0.6501 | 0.7467 | +0.0670 to +0.1262 |
+| Ordered at least once at night | 21.18% | 21.53% | −0.43 to +1.14 pp |
+| Average basket | ₹474.54 | ₹475.54 | −₹4.21 to +₹6.19 |
+| Contribution per customer before staffing | ₹40.30 | ₹27.82 | −₹14.16 to −₹10.80 |
 
-Bengaluru could lose about 18% of its night orders and still break even. Hyderabad would need **62% more orders**. Restoring the fee alone would leave a network-wide loss of **₹2.38 lakh** even if every order stayed.
+The chart shows the free group’s weekly orders per 1,000 assigned users minus the paid group’s rate. The gap fell by 11.92 orders per 1,000 between the first and last four weeks, with a 95% interval of 7.92 to 15.93 fewer orders. The final week alone cannot establish that the effect disappeared permanently.
 
-*This scenario holds staffing, basket mix and rider rates constant. Actual demand after a price change remains uncertain.*
+The analysis uses customer-level uncertainty estimates. Signup age differed by about three days between groups. Shared delivery capacity could also affect both groups. These are reasons to check the result in a follow-up trial.
 
-<a id="fee-experiment"></a>
+</details>
 
-## 🧪 Did free delivery build a habit?
+## The ₹2,300 question
 
-The experiment included **all 42,000 assigned customers**, including those who never ordered. This keeps the original randomized comparison intact.
+Each open store costs **₹2,300 a night**, whether it delivers one order or fifty. After the rider and packaging costs, the average night order left ₹48.71 to cover that bill. At the observed mix, a store needed about **48 deliveries** to break even. It averaged **32.75**.
 
-| Eight-week outcome | Paid delivery | Free delivery |
+What if Zippto charged everyone ₹25 and kept 90% of orders?
+
+| Market | Volume needed to break even | Eight-week contribution at 90% | Next move |
+| --- | ---: | ---: | --- |
+| Bengaluru | 81.7% | +₹52,573 | Pilot paid nights |
+| Mumbai | 93.1% | −₹17,114 | Test store SMUM02 separately |
+| Gurugram | 160.4% | −₹2,26,147 | Rework shift costs |
+| Hyderabad | 162.2% | −₹2,29,289 | Pause expansion |
+
+The scenario assumes the same basket mix, rider rates and staffing. Values above 100% mean the city needs **more orders than it currently receives**. Even with zero lost orders, charging ₹25 everywhere would still leave a ₹2.38 lakh shortfall.
+
+<details>
+<summary><strong>Open the dashboard preview and cost calculation</strong></summary>
+
+![Static overview of 29,343 night deliveries, the contribution calculation and losses by city](assets/night-overview.svg)
+
+*Static preview · Interactive Streamlit deployment pending.*
+
+| Per delivery | Day | Night |
 | --- | ---: | ---: |
-| Assigned customers | 20,902 | 21,098 |
-| Night orders | 13,589 | 15,754 |
-| Orders per assigned customer | 0.6501 | 0.7467 |
-| Customers who ordered at night | 21.18% | 21.53% |
-| Contribution per customer before staffing | ₹40.30 | ₹27.82 |
+| Gross basket | ₹575.30 | ₹475.08 |
+| Delivered on time | 66.58% | 80.31% |
+| Refunded share of GMV | 1.81% | 2.72% |
+| Contribution after costs | +₹97.17 | −₹21.52 |
 
-- **Frequency rose 14.85%.** The free group placed 0.0966 more night orders per assigned customer, with a 95% confidence interval of 0.0670 to 0.1262.
-- **The waiver cost ₹12.48 per assigned customer** before staffing. The 95% confidence interval for the loss was ₹10.80 to ₹14.16.
-- **The early advantage faded.** In week one, free delivery generated about 29 extra night orders per 1,000 assigned customers. By week eight, the gap was near zero.
+The cost sheet gives Zippto 22% of the basket after discounts plus the delivery fee. A night delivery generated ₹113.71 of revenue. Subtract ₹58 for the rider, ₹7 for packaging and ₹70.23 for the store to reach **−₹21.52**.
 
-The high repeat rate describes the 8,968 customers who bought at night. It cannot tell us whether the waiver created a lasting habit. The experiment also leaves open what customers would do if stores closed at midnight.
+The full schedule includes 16 stores × 56 nights. All 896 shifts had orders. Staffing cost ₹20,60,800 in total. Charging each store’s cost to its own deliveries explains why low-volume cities face larger losses.
 
-<a id="data-quality"></a>
+</details>
 
-## 🔎 From raw events to delivered orders
+## What to test next
+
+Randomly assign comparable store catchments to **paid night delivery** or **midnight closure** for eight weeks. Measure all-day contribution per eligible customer so an order that simply shifts to breakfast still counts. Track delays and cancellations alongside the financial result.
+
+<details>
+<summary><strong>Trace the data from 340,249 raw events to 316,981 deliveries</strong></summary>
 
 | Cleaning step | Rows removed from order count | Rows remaining |
 | --- | ---: | ---: |
@@ -102,22 +88,9 @@ Before deduplication, 102,224 UTC timestamps were converted to IST and 102,359 c
 
 **Launch window** · 28 September through 22 November 2026. Of 173,726 deliveries, 29,343 were placed from midnight up to, but excluding, 04:00 IST.
 
-<details>
-<summary><strong>How the margin calculation works</strong></summary>
-
-- Net GMV equals gross merchandise value less refunds.
-- Revenue follows the organizer’s cost sheet and equals 22% of the basket after discounts plus the delivery fee.
-- Contribution deducts hourly rider costs, packaging and each order’s share of the overnight store charge.
-- The full grid contains 16 stores × 56 nights, or 896 shifts. Every shift incurred ₹2,300, and all 896 had deliveries.
-
 </details>
 
 ---
 
-<div align="center">
-
-**Narendra Jogi** · India AI Open · Data Analyst (Gen AI) · Build
-
-[GitHub profile](https://github.com/Narendra-Jogi)
-
-</div>
+**[Narendra Jogi](https://github.com/Narendra-Jogi)** · India AI Open · Data Analyst (Gen AI)  
+Python · pandas · DuckDB SQL · Plotly · Streamlit
