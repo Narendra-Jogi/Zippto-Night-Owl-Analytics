@@ -1,20 +1,26 @@
-![Zippto Night Owl — The city sleeps. The data speaks. Night operations lost ₹6.32 lakh. Free delivery’s weekly lift fell from 29 extra orders per 1,000 assigned users to roughly zero.](assets/night-shift.svg)
+![Zippto Night Owl · The city sleeps. The data speaks. Across four cities, 16 stores delivered 29,343 orders in 56 nights.](assets/after-midnight.svg)
 
-**Decision memo**　／　28 Sep – 22 Nov 2026　／　4 cities　／　16 stores
+# Who orders groceries at midnight?
 
-# Should Zippto keep delivering after midnight?
+At midnight on 28 September 2026, Zippto kept 16 stores open for four extra hours. Customers in Bengaluru, Mumbai, Gurugram and Hyderabad could now order groceries until 4 AM.
 
-**Keep a paid pilot in Bengaluru and stop waiving the fee across all four cities.** Bengaluru can cover its night shift at ₹25 per delivery if it keeps about 82% of current orders. In Hyderabad, even keeping every order would leave a large gap.
+By the end of the first week, riders had delivered **3,946 late-night orders**. That answered the first question. People were awake, and they were ordering.
 
-There are two decisions here. The customer experiment tells us what free delivery changed. The store accounts tell us what it costs to stay open.
+**Would they come back?**
 
-## What ₹25 bought
+Over the next seven weeks, the total reached 29,343 deliveries. Of the 8,968 people who tried the night service during those eight weeks, **7,687 ordered at least twice**.
 
-In the first week, customers offered free delivery placed **29 extra night orders per 1,000 people** compared with the paid group. By week eight, the two groups were ordering at almost the same rate.
+There was a catch. Some customers paid ₹25 for delivery. Others paid nothing.
 
-Across all eight weeks, the waiver raised orders per assigned customer by **14.85%**. It also reduced contribution before staffing by **₹12.48 per assigned customer**. The extra orders didn't replace the fees Zippto gave up.
+## Would they come back without free delivery?
 
-> **Did a habit form?** Of the 8,968 night buyers, 7,687 came back for another night order. That 85.72% repeat rate tells us what buyers did. To measure what the waiver changed, we need all 42,000 people randomly assigned, including those who never ordered.
+Zippto had randomly assigned 42,000 customers to two groups. About half got free night delivery. The rest paid the usual fee. That split gave us a way to see how much the offer changed ordering behaviour.
+
+In week one, the free group placed **29 extra orders per 1,000 assigned customers**. By week eight, the groups were ordering at almost the same rate.
+
+The **85.72% repeat rate** tells us what share of night buyers returned. It leaves out everyone who never tried the service. To measure the effect of the waiver, we counted all 42,000 customers, including those who placed zero orders.
+
+Across the eight weeks, free delivery increased orders per assigned customer by **14.85%**. But the extra orders didn’t replace the fees Zippto gave up. Before staffing costs, the waiver reduced contribution by **₹12.48 per assigned customer**.
 
 <details>
 <summary><strong>Inspect the experiment and confidence intervals</strong></summary>
@@ -34,7 +40,11 @@ The analysis uses customer-level uncertainty estimates. Signup age differed by a
 
 </details>
 
-## The ₹2,300 question
+## What did it cost to keep the lights on?
+
+![Night contribution was negative ₹6.32 lakh across both groups. Weekly order lift from the waiver fell from 29 per 1,000 customers to roughly zero.](assets/night-shift.svg)
+
+Across both groups, night deliveries generated **₹14.29 lakh** after rider and packaging costs. Staffing the stores cost **₹20.61 lakh**, leaving a **₹6.32 lakh loss** over eight weeks. That’s the result for the whole night service, including paid orders.
 
 Each open store costs **₹2,300 a night**, whether it delivers one order or fifty. After the rider and packaging costs, the average night order left ₹48.71 to cover that bill. At the observed mix, a store needed about **48 deliveries** to break even. It averaged **32.75**.
 
@@ -69,7 +79,11 @@ The full schedule includes 16 stores × 56 nights. All 896 shifts had orders. St
 
 </details>
 
-## What to test next
+## Where should Zippto keep the lights on?
+
+**End the blanket waiver and pilot paid nights in Bengaluru.** At ₹25 per delivery, Bengaluru could afford to lose about 18% of current volume. In Hyderabad, the same fee would still require about 62% more orders.
+
+The fee experiment answered a pricing question. To find out whether staying open actually creates new business, Zippto needs a different test.
 
 Randomly assign comparable store catchments to **paid night delivery** or **midnight closure** for eight weeks. Measure all-day contribution per eligible customer so an order that simply shifts to breakfast still counts. Track delays and cancellations alongside the financial result.
 
