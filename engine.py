@@ -108,28 +108,25 @@ def build(upload=None):
         users[f"w{w}"] = users.customer_id.map(nights[nights.week==w].groupby(ID).size()).fillna(0)
     users["fade"] = (users[[f"w{i}" for i in range(5,9)]].sum(axis=1)-users[[f"w{i}" for i in range(1,5)]].sum(axis=1))/4
     del x, refund, pre
-    db = duckdb.connect(config={"threads":2})
-    for name, frame in {"raw":raw,"d":d,"post":post,"nights":nights,"users":users}.items():
-        db.register(name,frame)
-    answers = [db.execute(q).df() for q in SQL]
-    db.close()
+    # The live app stays serverless. Register equivalent frames for the
+    # same 12 SELECT statements that run against MySQL in Workbench and CI.
+    charges = post.groupby("city",as_index=False).store.sum().rename(columns={"store":"fixed_cost"})
+    inputs = {"orders":raw, "z_delivered":d,
+              "z_post":post.rename(columns={"net":"net_gmv","ontime":"on_time","variable":"variable_cm"}),
+              "z_users":users, "z_fixed":charges}
+    with duckdb.connect(config={"threads":2}) as db:
+        for name,frame in inputs.items():
+            db.register(name,frame)
+        answers = [db.execute(q).df() for q in SQL]
     verify(answers, post, users, audit)
     return post,users,audit,answers,fixed
 
-SQL = [
-    "SELECT count(*) AS delivered FROM d",
-    "SELECT city, round(sum(net),2) AS net_gmv, rank() OVER(ORDER BY sum(net) DESC) AS city_rank FROM post GROUP BY city ORDER BY city_rank",
-    "SELECT 100.0*count(*) FILTER(WHERE band='Night')/count(*) AS night_pct FROM post",
-    "SELECT band, avg(gmv) AS aov FROM post GROUP BY band ORDER BY band",
-    "SELECT band, 100*avg(ontime) AS on_time_pct FROM post GROUP BY band ORDER BY band",
-    "SELECT band, avg(cm) AS contribution FROM post GROUP BY band ORDER BY band",
-    "SELECT city, avg(cm) AS margin FROM nights GROUP BY city ORDER BY margin LIMIT 1",
-    "SELECT 100.0*count(*) FILTER(WHERE n>=2)/count(*) AS repeat_pct FROM users WHERE n>0",
-    "SELECT band, 100*sum(refund)/sum(gmv) AS refund_pct FROM post GROUP BY band ORDER BY band",
-    "SELECT count(*)-count(DISTINCT order_id) AS duplicates FROM raw",
-    "SELECT count(*) AS utc_count FROM raw WHERE right(created_at,1)='Z'",
-    "WITH a AS (SELECT avg(n) FILTER(WHERE experiment_group='free_delivery') AS waived, avg(n) FILTER(WHERE experiment_group='control') AS paid FROM users) SELECT *,100*(waived/paid-1) AS lift_pct FROM a"
-]
+def read_queries():
+    text = Path(__file__).with_name("answers.sql").read_text(encoding="utf-8")
+    body = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("--"))
+    return [q.strip() for q in body.split(";") if q.strip()]
+
+SQL = read_queries()
 
 def compare(users):
     rows = []
