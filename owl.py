@@ -34,7 +34,7 @@ of at on by per to across each it its that this about now then also same only al
 get break down breakdown into split rank ranked ranking list highest lowest best worst most least
 fewest largest smallest high low more less lower higher first last has had have than why explain
 drivers drive drives cost costs up lost money negative positive made make making generating
-performing perform performance trend weekly hourly launch since late time rate percentage number
+we placed delivered deliver received recorded see generated there their please performing perform performance trend weekly hourly launch since late time rate percentage number
 city cities store stores week weeks hour hours group groups fee shift shifts band bands
 order delivery paid control free day night daytime nighttime repeat""".split())
 STARTERS = ["Which city has the lowest margin?", "Repeat by week", "Did free delivery build a habit?"]
@@ -72,9 +72,15 @@ def parse(question,p,filters,prev):
         raise Clarify("Open Forecast for the next 28 nights and city prediction ranges.")
     if re.search(r"\b(retention|cohort)\b",q):
         raise Clarify("Open Cohort retention for exact-week returns, or ask for repeat rate here.")
+    q=q.replace("order count","orders").replace("total orders","orders").replace("lose money","loss")
+    q=q.replace("most negative","lowest").replace("on time delivery rate","on time")
+    q=q.replace("repeat customers","repeat rate").replace("repeat buyers","repeat rate")
     q=q.replace("losing more money","loss").replace("losing less money","loss").replace("making money","profit")
+    if re.search(r"\bweek\s*\d+\s+(to|through|until)\b",q):
+        raise Clarify("Choose a single week or compare two specific weeks using ‘week 1 vs week 8’.")
     q=q.replace("bangalore","bengaluru").replace("gurgaon","gurugram")
     q=q.replace("daytime","day").replace("nighttime","night").replace("per order","")
+    q=" ".join(q.split())
     q=re.sub(r"\bnight orders per (?:assigned )?user\b","frequency",q)
     if re.search(r"\b(lift|frequency|conversion|habit|experiment|assigned)\b",q):
         raise Clarify("For the whole randomized trial, ask ‘Did free delivery build a habit?’ For conversion and confidence intervals, open Fee experiment.")
@@ -117,6 +123,10 @@ def parse(question,p,filters,prev):
     follow=follow or not metrics
     if follow and prev:
         selections=prev["selection"].copy()
+    if "all cities" in q:
+        selections.pop("store_id",None)
+    if "both groups" in q:
+        selections.pop("experiment_group",None)
     dims=[k for k,pat in [("week","weeks?|weekly|trend"),("hour","hours?|hourly"),
           ("city","city|cities"),("store_id","stores?"),("experiment_group","groups?"),
           ("band","shifts?|bands?")] if re.search(r"\b("+pat+r")\b",q)]
@@ -166,6 +176,14 @@ def answer(question,p,users,filters,prev=None):
             costs=g[["revenue","rider","pack","store"]]
             parts=costs.mean() if m==CM else costs.sum()
             row.update(dict(zip(["Revenue","Rider","Packaging","Staffing"],parts)))
+        if m=="Repeat %":
+            row.update({"Repeat buyers":int((counts>=2).sum()),"Distinct buyers":len(counts)})
+        elif m=="On time %":
+            row["On time"]=int(g.ontime.sum())
+        elif m in ("Refund %","Net GMV"):
+            row.update({"Gross GMV":g.gmv.sum(),"Refunded":g.refund.sum()})
+        elif m=="AOV":
+            row["Gross GMV"]=g.gmv.sum()
         if m!="Orders": row["Orders"]=len(g)
         rows[key]=row
     table=pd.DataFrame.from_dict(rows,orient="index").rename_axis(LABEL.get(dim,"Scope"))
@@ -204,7 +222,7 @@ def answer(question,p,users,filters,prev=None):
     tips=["By week","By store","What about Mumbai?"]
     if m in (CM,TOTAL): tips=["By city","By week","What about Bengaluru?"]
     if dim=="week": tips=["By city","What about week 8?","By store"]
-    if dim=="city": tips=["By store","By week","What about Mumbai?"]
+    if dim=="city": tips=["By store","By week","What about Mumbai?"] if m!=CM else ["Why?","By week","What about Mumbai?"]
     if dim=="store_id": tips=["By city","By week","What about Bengaluru?"]
     return dict(context=ctx,scope=scope,text=text,formula=formula,table=ranked if not line else table,
                 chart=graph,unit=unit,line=line,suggestions=tips)

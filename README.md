@@ -142,6 +142,21 @@ Repeating the latest week had the smallest mean absolute error across ten overla
 
 Run [forecast.py](forecast.py) with Python to reproduce the comparison. The [dashboard](https://zippto-by-narendra.streamlit.app/) includes all 28 dates, individual city results and the backtest CSV.
 
+## Ask Owl about the numbers
+
+Open **Ask Owl** in the [dashboard](https://zippto-by-narendra.streamlit.app/). Start with **Which city has the lowest margin?** Then try **Why?**, **What about Bengaluru?** and **By week**. Expand the calculation to see the source totals or download the answer as CSV.
+
+| Question | What to look for |
+| --- | --- |
+| Compare night margin in Hyderabad and Bengaluru | Revenue, rider, packaging and allocated staffing per order |
+| Which store has the highest total contribution? | A ranking by rupees across all selected deliveries |
+| Repeat by week | Distinct buyers and repeat buyers within each week |
+| Did free delivery build a habit? | The full randomized experiment, including people who placed no orders |
+
+The [question parser](owl.py) maps supported phrases to fixed calculations on cleaned data. It uses no external language model or API key. Ask one metric at a time. Explicit filters in a question override the dashboard selection for that answer. Follow-ups inherit context until you clear the chat or change the dashboard filters. Session history retains the latest 20 turns. Cost comparisons describe where margins differ. They cannot prove causation.
+
+Run `python test_owl.py` to check answers and unsupported requests against the original dataset.
+
 ## Run the 12 queries in MySQL Workbench
 
 1. Extract the [original v1.1 dataset](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip). Run [mysql/schema.sql](mysql/schema.sql) once on a MySQL 8 server. It creates a fresh database named `zippto_practice_v11`.
@@ -162,7 +177,7 @@ python smoke_test.py
 python -m streamlit run app.py
 ```
 
-The [analysis engine](engine.py) reads the organizer’s ZIP directly or uses a local copy named `zippto_night_owl_v1.1.zip`. Streamlit runs the shared MySQL-compatible SELECT statements locally with DuckDB over equivalent pandas tables. It checks all 12 results before rendering and needs no MySQL server or credentials. Use **Overview** to explore a city and store, **Unit economics** to test a price change, and **Data quality** to inspect each query. **Ask Owl** supports rule-based metric questions.
+The [analysis engine](engine.py) reads the organizer’s ZIP directly or uses a local copy named `zippto_night_owl_v1.1.zip`. Streamlit runs the shared MySQL-compatible SELECT statements locally with DuckDB over equivalent pandas tables. It checks all 12 results before rendering and needs no MySQL server or credentials. Use **Overview** to explore a city and store, **Unit economics** to test a price change, and **Data quality** to inspect each query. **Ask Owl** supports conversational follow-ups and charts for supported metrics.
 
 </details>
 

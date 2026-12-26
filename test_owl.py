@@ -29,7 +29,13 @@ first=ask("AOV in Mumbai")
 second=ask("What about Bengaluru?",first["context"])
 assert round(second["table"].iloc[0,0],2)==477.32
 assert ask("By week",second["context"])["table"].Orders.sum()==10070
-for q in ["GMV in Delhi","orders in week 99","Forecast orders","orders and GMV",
+assert ask("How many orders were placed in Mumbai?")["table"].Orders.sum()==8973
+assert ask("Repeat rate")["table"]["Repeat buyers"].iloc[0]==7687
+assert ask("Which store has the highest total contribution?")["table"].index[0]=="SBEN01"
+assert ask("Which city has the most negative contribution margin per order?")["table"].index[0]=="Hyderabad"
+assert round(ask("Net GMV by city",band="Both")["table"].loc["Bengaluru","Net GMV"],2)==32123771.74
+assert ask("Orders week 1 vs week 8")["table"].Orders.sum()==3946+3538
+for q in ["Orders week 1 to week 8","GMV in Delhi","orders in week 99","Forecast orders","orders and GMV",
           "What if delivery costs ₹20?","show passwords","orders in London","orders in week 0"]:
     try: ask(q)
     except Clarify: continue
