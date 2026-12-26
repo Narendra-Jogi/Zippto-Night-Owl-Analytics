@@ -12,6 +12,7 @@ on:
       - experiment.py
       - forecast.py
       - owl.py
+      - decision_lab.py
       - .github/workflows/public-dashboard.yml
 permissions: {}
 jobs:
@@ -89,5 +90,12 @@ jobs:
               box.press("Enter")
               f.get_by_text("₹1.77",exact=False).first.wait_for(timeout=20000)
               print("Ask Owl ranking and follow-up available",flush=True)
+              f.get_by_text("CFO Decision Lab",exact=True).first.click(timeout=30000)
+              f.get_by_text("Download scenario CSV",exact=True).first.wait_for(timeout=30000)
+              f.get_by_text("631,513.43",exact=False).first.wait_for(timeout=15000)
+              f.locator('[data-testid="stSelectbox"]').first.click(timeout=15000)
+              f.get_by_role("option",name="Custom",exact=True).first.click(timeout=10000)
+              f.get_by_text("237,663.43",exact=False).first.wait_for(timeout=15000)
+              print("CFO Decision Lab actual and custom totals verified",flush=True)
               browser.close()
           PY

@@ -4,7 +4,7 @@ def check():
     assert not app.exception, [x.message for x in app.exception]
     assert not app.error, [x.value for x in app.error]
 check()
-assert len(app.radio[0].options)==11
+assert len(app.radio[0].options)==12
 assert "29,343" in str([m.value for m in app.markdown])
 app.selectbox[0].select("Bengaluru").run()
 check()
@@ -14,6 +14,18 @@ for page in app.radio[0].options:
     app.radio[0].set_value(page).run()
     check()
     print(page, "OK")
+    if page=="CFO Decision Lab":
+        assert "631,513.43" in app.metric[0].value and app.metric[5].value=="1 of 16"
+        for strategy in ["Growth first","Profitability first","Custom"]:
+            app.selectbox[0].select(strategy).run()
+            check()
+        assert "237,663.43" in app.metric[0].value
+        app.multiselect[0].set_value([]).run()
+        check()
+        assert app.metric[3].value=="0"
+        app.slider[-1].set_value(100).run()
+        check()
+        assert app.metric[0].value=="₹0.00"
     if page=="Forecast":
         assert [m.value for m in app.metric]==["14,152","13,170 – 15,134","45.4 orders"]
         for city,orders in [("Bengaluru","4,892"),("Mumbai","4,444"),("Gurugram","2,476"),("Hyderabad","2,340"),("All cities","14,152")]:

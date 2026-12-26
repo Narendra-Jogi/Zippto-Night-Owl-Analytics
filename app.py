@@ -24,7 +24,7 @@ st.markdown("""
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>""",unsafe_allow_html=True)
 additional=["Cohort retention","Customer segments","Store rankings"]
-nav=["Overview","Day vs night","Unit economics","Customers","Fee experiment","Forecast","Ask Owl","Data quality"]+additional
+nav=["Overview","Day vs night","Unit economics","Customers","Fee experiment","Forecast","Ask Owl","Data quality"]+additional+["CFO Decision Lab"]
 with st.sidebar:
     logo=Path("Zippto Night Owl Dashboard Banner.png")
     if logo.exists():
@@ -87,6 +87,9 @@ if page in ["Overview","Customers","Ask Owl","Day vs night"]:
         tiles.append(f'<div class="tile">{label}<div class="value {tone}">{display}</div></div>')
     st.markdown('<div class="grid">'+"".join(tiles)+'</div>',unsafe_allow_html=True)
     st.caption("Repeat counts buyers with two or more deliveries in this selection. Costs retain their store-date allocation.")
+elif page=="CFO Decision Lab":
+    from decision_lab import show
+    show(n,plot,colors)
 elif page in additional:
     from insights import retention, segments, ranking
     def export(data,name):

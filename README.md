@@ -142,6 +142,14 @@ Repeating the latest week had the smallest mean absolute error across ten overla
 
 Run [forecast.py](forecast.py) with Python to reproduce the comparison. The [dashboard](https://zippto-by-narendra.streamlit.app/) includes all 28 dates, individual city results and the backtest CSV.
 
+## CFO Decision Lab
+
+Open **CFO Decision Lab** in the [live dashboard](https://zippto-by-narendra.streamlit.app/) to compare eight weeks of actual contribution with a hypothetical strategy. Current operations reproduce the recorded fee mix. Growth first assumes a ₹10 fee and 110% of actual volume. Profitability first assumes ₹30, 90% volume, ₹50 rider cost and ₹2,000 staffing per night. These are illustrative inputs. The experiment tested ₹0 against ₹25.
+
+Use **Custom** for price, rider, packaging, staffing and volume changes. Select operating cities and close individual stores. Closed stores lose all volume and retain their original staffing costs unless you change the avoidable share. No demand transfers to another store or daytime. Open stores keep their original basket mix.
+
+[Scenario calculations](decision_lab.py) · [Reconciliation tests](test_lab.py) · Download the store-level CSV in the dashboard to review assumptions and changes.
+
 ## Ask Owl about the numbers
 
 Open **Ask Owl** in the [dashboard](https://zippto-by-narendra.streamlit.app/). Start with **Which city has the lowest margin?** Then try **Why?**, **What about Bengaluru?** and **By week**. Expand the calculation to see the source totals or download the answer as CSV.
