@@ -3,7 +3,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Count 10 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R] >>
+<< /Type /Pages /Count 11 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R] >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
@@ -27,7 +27,7 @@ stream
 1 1 1 rg BT /B 10 Tf 405 798 Td (01   /   CFO MEMO) Tj ET
 .09 .09 .16 rg BT /B 22 Tf 36 723 Td (Keep a paid pilot in Bengaluru) Tj ET
 .09 .09 .16 rg BT /R 9 Tf 36 28 Td (Narendra Jogi     /     India AI Open      +      Data Analyst Build) Tj ET
-.36 .15 .58 rg BT /B 10 Tf 508 28 Td (01   /   10) Tj ET
+.36 .15 .58 rg BT /B 10 Tf 508 28 Td (01   /   11) Tj ET
 .84 .82 .9 rg 36 49 523 1 re f
 .09 .09 .16 rg BT /R 12 Tf 36 692 Td (Decision requested Freeze expansion. Keep one paid pilot in Bengaluru and test) Tj ET
 .09 .09 .16 rg BT /R 12 Tf 36 676 Td (Mumbai's SMUM02 separately. Rework the staffing model before committing to) Tj ET
@@ -65,7 +65,7 @@ stream
 1 1 1 rg BT /B 10 Tf 405 798 Td (02   /   ECONOMICS) Tj ET
 .09 .09 .16 rg BT /B 22 Tf 36 723 Td (Where a paid shift can work) Tj ET
 .09 .09 .16 rg BT /R 9 Tf 36 28 Td (Narendra Jogi     /     India AI Open      +      Data Analyst Build) Tj ET
-.36 .15 .58 rg BT /B 10 Tf 508 28 Td (02   /   10) Tj ET
+.36 .15 .58 rg BT /B 10 Tf 508 28 Td (02   /   11) Tj ET
 .84 .82 .9 rg 36 49 523 1 re f
 .09 .09 .16 rg BT /R 10.5 Tf 36 692 Td (For each store, replace the observed fee with Rs. 25 and hold merchandise mix, rider rates) Tj ET
 .09 .09 .16 rg BT /R 10.5 Tf 36 677.5 Td (and staffing constant. Divide fixed expense by this projected variable contribution. The) Tj ET
@@ -227,7 +227,7 @@ stream
 1 1 1 rg BT /B 10 Tf 405 798 Td (03   /   FEE EXPERIMENT) Tj ET
 .09 .09 .16 rg BT /B 22 Tf 36 723 Td (Did the offer change purchasing?) Tj ET
 .09 .09 .16 rg BT /R 9 Tf 36 28 Td (Narendra Jogi     /     India AI Open      +      Data Analyst Build) Tj ET
-.36 .15 .58 rg BT /B 10 Tf 508 28 Td (03   /   10) Tj ET
+.36 .15 .58 rg BT /B 10 Tf 508 28 Td (03   /   11) Tj ET
 .84 .82 .9 rg 36 49 523 1 re f
 .09 .09 .16 rg BT /R 10.5 Tf 36 692 Td (The 42,000 assignments include every nonbuyer. Control recorded 13,589 night orders among) Tj ET
 .09 .09 .16 rg BT /R 10.5 Tf 36 677.5 Td (20,902 people. Free recorded 15,754 among 21,098. The split is 50.23% free, about 0.96) Tj ET
@@ -354,7 +354,7 @@ stream
 1 1 1 rg BT /B 10 Tf 405 798 Td (04   /   OUTLOOK) Tj ET
 .09 .09 .16 rg BT /B 22 Tf 36 723 Td (Did the initial lift last?) Tj ET
 .09 .09 .16 rg BT /R 9 Tf 36 28 Td (Narendra Jogi     /     India AI Open      +      Data Analyst Build) Tj ET
-.36 .15 .58 rg BT /B 10 Tf 508 28 Td (04   /   10) Tj ET
+.36 .15 .58 rg BT /B 10 Tf 508 28 Td (04   /   11) Tj ET
 .84 .82 .9 rg 36 49 523 1 re f
 .36 .15 .58 rg BT /B 13 Tf 36 692 Td (Night orders per 1,000 assigned customers) Tj ET
 .36 .15 .58 rg 36 662 523 22 re f
@@ -440,7 +440,7 @@ stream
 1 1 1 rg BT /B 10 Tf 405 798 Td (05   /   DATA QUALITY) Tj ET
 .09 .09 .16 rg BT /B 22 Tf 36 723 Td (From raw events to delivered orders) Tj ET
 .09 .09 .16 rg BT /R 9 Tf 36 28 Td (Narendra Jogi     /     India AI Open      +      Data Analyst Build) Tj ET
-.36 .15 .58 rg BT /B 10 Tf 508 28 Td (05   /   10) Tj ET
+.36 .15 .58 rg BT /B 10 Tf 508 28 Td (05   /   11) Tj ET
 .84 .82 .9 rg 36 49 523 1 re f
 .36 .15 .58 rg 36 684 523 22 re f
 1 1 1 rg BT /B 9 Tf 41 692 Td (Check) Tj ET
@@ -524,7 +524,7 @@ stream
 1 1 1 rg BT /B 10 Tf 405 798 Td (06   /   MYSQL 8) Tj ET
 .09 .09 .16 rg BT /B 22 Tf 36 723 Td (Business questions 1 to 6) Tj ET
 .09 .09 .16 rg BT /R 9 Tf 36 28 Td (Narendra Jogi     /     India AI Open      +      Data Analyst Build) Tj ET
-.36 .15 .58 rg BT /B 10 Tf 508 28 Td (06   /   10) Tj ET
+.36 .15 .58 rg BT /B 10 Tf 508 28 Td (06   /   11) Tj ET
 .84 .82 .9 rg 36 49 523 1 re f
 .09 .09 .16 rg BT /R 10 Tf 36 690 Td (After importing the CSVs, run mysql/prepare.sql and answers.sql in the same MySQL 8 session.) Tj ET
 .36 .15 .58 rg BT /B 13 Tf 36 661 Td (1 Delivered / all weeks) Tj ET
@@ -567,7 +567,7 @@ stream
 1 1 1 rg BT /B 10 Tf 405 798 Td (07   /   MYSQL 8) Tj ET
 .09 .09 .16 rg BT /B 22 Tf 36 723 Td (Business questions 7 to 12) Tj ET
 .09 .09 .16 rg BT /R 9 Tf 36 28 Td (Narendra Jogi     /     India AI Open      +      Data Analyst Build) Tj ET
-.36 .15 .58 rg BT /B 10 Tf 508 28 Td (07   /   10) Tj ET
+.36 .15 .58 rg BT /B 10 Tf 508 28 Td (07   /   11) Tj ET
 .84 .82 .9 rg 36 49 523 1 re f
 .09 .09 .16 rg BT /R 10 Tf 36 690 Td (After importing the CSVs, run mysql/prepare.sql and answers.sql in the same MySQL 8 session.) Tj ET
 .36 .15 .58 rg BT /B 13 Tf 36 661 Td (7 Lowest night CM) Tj ET
@@ -611,7 +611,7 @@ stream
 1 1 1 rg BT /B 10 Tf 405 798 Td (08   /   ANALYSIS) Tj ET
 .09 .09 .16 rg BT /B 22 Tf 36 723 Td (Who returned and which stores earned?) Tj ET
 .09 .09 .16 rg BT /R 9 Tf 36 28 Td (Narendra Jogi     /     India AI Open      +      Data Analyst Build) Tj ET
-.36 .15 .58 rg BT /B 10 Tf 508 28 Td (08   /   10) Tj ET
+.36 .15 .58 rg BT /B 10 Tf 508 28 Td (08   /   11) Tj ET
 .84 .82 .9 rg 36 49 523 1 re f
 .36 .15 .58 rg BT /B 14 Tf 36 682 Td (01    A second order can happen in the same week) Tj ET
 .09 .09 .16 rg BT /R 11 Tf 36 659 Td (Of 8,968 night buyers, 7,687 ordered again during the study \(85.72%\). A tighter test asks who) Tj ET
@@ -672,7 +672,7 @@ stream
 1 1 1 rg BT /B 10 Tf 405 798 Td (09   /   FEE EXPERIMENT) Tj ET
 .09 .09 .16 rg BT /B 22 Tf 36 723 Td (Does the result survive adjustment?) Tj ET
 .09 .09 .16 rg BT /R 9 Tf 36 28 Td (Narendra Jogi     /     India AI Open      +      Data Analyst Build) Tj ET
-.36 .15 .58 rg BT /B 10 Tf 508 28 Td (09   /   10) Tj ET
+.36 .15 .58 rg BT /B 10 Tf 508 28 Td (09   /   11) Tj ET
 .84 .82 .9 rg 36 49 523 1 re f
 .36 .15 .58 rg BT /B 14 Tf 36 682 Td (The fee waiver raised frequency and reduced contribution) Tj ET
 .09 .09 .16 rg BT /R 11 Tf 36 659 Td (Free customers had signed up about three days more recently. Comparing both groups at the) Tj ET
@@ -744,7 +744,7 @@ stream
 1 1 1 rg BT /B 10 Tf 405 798 Td (10   /   NIGHT DEMAND) Tj ET
 .09 .09 .16 rg BT /B 22 Tf 36 723 Td (Plan for 14,152 night deliveries) Tj ET
 .09 .09 .16 rg BT /R 9 Tf 36 28 Td (Narendra Jogi     /     India AI Open      +      Data Analyst Build) Tj ET
-.36 .15 .58 rg BT /B 10 Tf 508 28 Td (10   /   10) Tj ET
+.36 .15 .58 rg BT /B 10 Tf 508 28 Td (10   /   11) Tj ET
 .84 .82 .9 rg 36 49 523 1 re f
 .36 .15 .58 rg BT /B 14 Tf 36 689 Td (23 November to 20 December 2026) Tj ET
 .09 .09 .16 rg BT /R 11 Tf 36 666 Td (With fees and store coverage held constant, Bengaluru and Mumbai account for about 66% of) Tj ET
@@ -806,36 +806,99 @@ stream
 .36 .15 .58 rg BT /B 10 Tf 36 71 Td (Reproduce with python forecast.py    /    Download daily projections and backtests from Forecast.) Tj ET
 endstream
 endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R /M 5 0 R >> >> /Contents 27 0 R >>
+endobj
+27 0 obj
+<< /Length 4089 >>
+stream
+.09 .09 .16 rg 0 766 595 76 re f
+.68 .4 .92 rg 0 762 595 4 re f
+1 1 1 rg BT /B 15 Tf 36 808 Td (ZIPPTO    /    NIGHT OWL) Tj ET
+.86 .77 .99 rg BT /R 10 Tf 36 786 Td (The city sleeps. The data speaks.) Tj ET
+1 1 1 rg BT /B 10 Tf 405 798 Td (11   /   VERIFICATION) Tj ET
+.09 .09 .16 rg BT /B 22 Tf 36 723 Td (How the numbers were checked) Tj ET
+.09 .09 .16 rg BT /R 9 Tf 36 28 Td (Narendra Jogi     /     India AI Open      +      Data Analyst Build) Tj ET
+.36 .15 .58 rg BT /B 10 Tf 508 28 Td (11   /   11) Tj ET
+.84 .82 .9 rg 36 49 523 1 re f
+.36 .15 .58 rg BT /B 14 Tf 36 686 Td (Six checks across all 16 weeks) Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 663 Td (Each test covers every delivered order after cleaning. A missing value fails the check. Orders) Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 646 Td (without a linked refund have zero refunded. The tests run before the launch-date filter.) Tj ET
+.09 .09 .16 rg 36 605 523 24 re f
+1 1 1 rg BT /B 10 Tf 44 613 Td (Rule) Tj ET
+1 1 1 rg BT /B 10 Tf 363 613 Td (Orders tested) Tj ET
+1 1 1 rg BT /B 10 Tf 486 613 Td (Flagged) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 44 589 Td (Order value above zero) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 363 589 Td (316,981) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 486 589 Td (0) Tj ET
+.95 .94 .99 rg 36 557 523 24 re f
+.09 .09 .16 rg BT /R 10 Tf 44 565 Td (Discount between zero and order value) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 363 565 Td (316,981) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 486 565 Td (0) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 44 541 Td (Refund between zero and order value) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 363 541 Td (316,981) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 486 541 Td (0) Tj ET
+.95 .94 .99 rg 36 509 523 24 re f
+.09 .09 .16 rg BT /R 10 Tf 44 517 Td (Delivery fee at least zero) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 363 517 Td (316,981) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 486 517 Td (0) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 44 493 Td (Promised minutes above zero) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 363 493 Td (316,981) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 486 493 Td (0) Tj ET
+.95 .94 .99 rg 36 461 523 24 re f
+.09 .09 .16 rg BT /R 10 Tf 44 469 Td (Actual delivery minutes above zero) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 363 469 Td (316,981) Tj ET
+.09 .09 .16 rg BT /R 10 Tf 486 469 Td (0) Tj ET
+.36 .15 .58 rg BT /B 14 Tf 36 425 Td (AI judgment   /   Two assumptions that needed correction) Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 402 Td (An early AI suggestion applied the night offer during the day. Recorded daytime fees total) Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 385 Td (INR 2,165,745 for 144,383 deliveries, or INR 15 per order on average. The calculation now) Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 368 Td (uses the recorded fee for each delivery. Only the simulator changes that assumption.) Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 351 Td () Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 334 Td (The first ranking rule treated the lowest value as the worst for every measure. That reversed) Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 317 Td (refund rankings. Ask Owl now treats high refund rates and low margins as worse. Tests check) Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 300 Td (best, worst, highest and lowest across ten measures against city totals.) Tj ET
+.36 .15 .58 rg BT /B 14 Tf 36 234 Td (What the checks establish) Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 211 Td (AI assisted with SQL, Python, testing and writing. A separate calculation used the source rows) Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 194 Td (and cost sheet to reproduce all twelve results. The MySQL queries and dashboard also agree.) Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 177 Td (These tests verify the calculations under the stated definitions.) Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 160 Td () Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 143 Td (They cannot prove how many customers would pay a new fee. The randomized trial compared) Tj ET
+.09 .09 .16 rg BT /R 11 Tf 36 126 Td (free delivery with INR 25. Other prices and staffing changes are scenarios to test.) Tj ET
+.36 .15 .58 rg BT /B 10 Tf 36 74 Td (Reproduce with test_owl.py and test_recovery.py. See Data quality for the results and SQL.) Tj ET
+endstream
+endobj
 xref
-0 26
+0 28
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000178 00000 n 
-0000000248 00000 n 
-0000000323 00000 n 
-0000000391 00000 n 
-0000000534 00000 n 
-0000003435 00000 n 
-0000003578 00000 n 
-0000012607 00000 n 
-0000012752 00000 n 
-0000020236 00000 n 
-0000020381 00000 n 
-0000025458 00000 n 
-0000025603 00000 n 
-0000030621 00000 n 
-0000030766 00000 n 
-0000033686 00000 n 
-0000033831 00000 n 
-0000037005 00000 n 
-0000037150 00000 n 
-0000041432 00000 n 
-0000041577 00000 n 
-0000046451 00000 n 
-0000046596 00000 n 
+0000000185 00000 n 
+0000000255 00000 n 
+0000000330 00000 n 
+0000000398 00000 n 
+0000000541 00000 n 
+0000003442 00000 n 
+0000003585 00000 n 
+0000012614 00000 n 
+0000012759 00000 n 
+0000020243 00000 n 
+0000020388 00000 n 
+0000025465 00000 n 
+0000025610 00000 n 
+0000030628 00000 n 
+0000030773 00000 n 
+0000033693 00000 n 
+0000033838 00000 n 
+0000037012 00000 n 
+0000037157 00000 n 
+0000041439 00000 n 
+0000041584 00000 n 
+0000046458 00000 n 
+0000046603 00000 n 
+0000051176 00000 n 
+0000051321 00000 n 
 trailer
-<< /Root 1 0 R /Size 26 >>
+<< /Root 1 0 R /Size 28 >>
 startxref
-51169
+55462
 %%EOF

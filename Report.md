@@ -189,3 +189,20 @@ Use mysql/schema.sql to create the tables. Import the four CSVs, then run mysql/
 
 Each view in the [live dashboard](https://zippto-by-narendra.streamlit.app/) includes a summary CSV download. To reproduce these results, run [mysql/insights.sql](mysql/insights.sql) in the same MySQL 8 session after [mysql/prepare.sql](mysql/prepare.sql).
 
+
+## Numerical checks and AI judgment
+
+All checks use delivered orders across the full 16 weeks. Missing values fail. A sale without a linked refund receives zero refunded.
+
+| Rule | Orders checked | Flagged |
+| --- | ---: | ---: |
+| Order value above zero | 316,981 | 0 |
+| Discount between zero and order value | 316,981 | 0 |
+| Refund between zero and order value | 316,981 | 0 |
+| Delivery fee at least zero | 316,981 | 0 |
+| Promised minutes above zero | 316,981 | 0 |
+| Actual delivery minutes above zero | 316,981 | 0 |
+
+The initial Ask Owl rule treated the smallest number as the worst outcome. A higher refund rate is worse, while a lower contribution is worse. The revised logic is tested with four ranking questions for each of ten measures. [See the test cases](test_owl.py).
+
+AI supported drafting and implementation. The [independent audit](https://github.com/Narendra-Jogi/Zippto-Night-Owl-Analytics/actions/runs/51909549028) reproduced the 12 results from source files. Statistical checks cannot predict what people will pay at untested prices. The CFO Decision Lab labels those assumptions as scenarios.

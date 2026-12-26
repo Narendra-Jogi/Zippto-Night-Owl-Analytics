@@ -24,3 +24,12 @@ with TemporaryDirectory() as folder:
         path.write_bytes(b"broken")
         assert load_checked(path)==(None,"summary")
     print("Source, revalidated backup, broken backup and six invalid values checked")
+
+from streamlit.testing.v1 import AppTest
+with patch("availability.load_checked",return_value=(None,"summary")):
+    app=AppTest.from_file("app.py",default_timeout=60).run()
+    assert not app.exception
+    assert "Summary only" in app.warning[0].value
+    assert any(b.label=="Retry data connection" for b in app.button)
+    assert not app.selectbox
+    print("Cold-start fallback summary displayed without interactive filters")

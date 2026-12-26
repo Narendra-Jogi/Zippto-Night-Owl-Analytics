@@ -165,6 +165,12 @@ The [question parser](owl.py) maps supported phrases to fixed calculations on cl
 
 Run `python test_owl.py` to check answers and unsupported requests against the original dataset.
 
+## Check the results
+
+[Read the plain-language walkthrough](Zippto-Explained.md) for a worked order, fee experiment, forecast and AI corrections. The **Data quality** page shows six numerical checks covering every delivered order. Run `python test_owl.py` to verify the 40 city ranking questions and `python test_recovery.py` to test the backup.
+
+The dashboard retries a failed source download once, then rechecks a previously validated copy stored outside the repository. A host reset can clear this copy. Without valid data the summary and PDF stay available while filters are paused. The [public browser check](https://github.com/Narendra-Jogi/Zippto-Night-Owl-Analytics/actions/workflows/public-dashboard.yml) runs daily and on relevant updates.
+
 ## Run the 12 queries in MySQL Workbench
 
 1. Extract the [original v1.1 dataset](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip). Run [mysql/schema.sql](mysql/schema.sql) once on a MySQL 8 server. It creates a fresh database named `zippto_practice_v11`.
