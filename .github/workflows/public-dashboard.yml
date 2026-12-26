@@ -4,7 +4,7 @@ on:
     - cron: "47 3 * * *"
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, final-quality-and-reliability]
     paths:
       - answers.sql
       - engine.py
@@ -66,7 +66,14 @@ jobs:
               print("Bengaluru filter returned 10,070 orders",flush=True)
               f.get_by_text("Data quality",exact=True).first.click(timeout=15000)
               f.get_by_text("Numerical checks",exact=True).first.wait_for(timeout=45000)
-              f.get_by_text("z_delivered",exact=False).first.wait_for(timeout=45000)
+              try:
+                  heading=f.get_by_text("The 12 answers and their SQL",exact=True).first
+                  heading.scroll_into_view_if_needed(timeout=20000)
+                  f.get_by_text("Q1",exact=True).first.scroll_into_view_if_needed(timeout=12000)
+                  f.get_by_text("z_delivered",exact=False).first.wait_for(timeout=20000)
+              except Exception:
+                  print(f.locator("body").inner_text()[:2100],flush=True)
+                  raise
               print("Shared MySQL answer file visible in Data quality",flush=True)
               for name, heading in [
                   ("Cohort retention","Who came back in a later week?"),
