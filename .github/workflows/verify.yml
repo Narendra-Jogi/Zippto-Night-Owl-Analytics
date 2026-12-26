@@ -42,6 +42,8 @@ jobs:
         run: python test_lab.py
       - name: Verify Ask Owl answers and guardrails
         run: python test_owl.py
+      - name: Test numerical checks and backup recovery
+        run: python test_recovery.py
       - name: Check demand projections on all 56 nights
         run: python forecast.py
       - name: Verify adjusted effects and 2000 customer resamples

@@ -13,6 +13,17 @@ URL = "https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night
 START = pd.Timestamp("2026-09-28")
 ID = "customer_id"
 
+def numerical_checks(d):
+    checks={
+        "Missing or nonpositive GMV":d.gmv.gt(0),
+        "Missing discount or outside ₹0 to GMV":d.discount.between(0,d.gmv),
+        "Missing refund or outside ₹0 to GMV":d.refund.between(0,d.gmv),
+        "Missing or negative delivery fee":d.delivery_fee.ge(0),
+        "Missing or nonpositive promise":d.promised_minutes.gt(0),
+        "Missing or nonpositive delivery time":d.delivered_minutes.gt(0)
+    }
+    return {label:int((~valid.fillna(False)).sum()) for label,valid in checks.items()}
+
 def build(upload=None):
     if upload is None:
         path = Path("zippto_night_owl_v1.1.zip")
@@ -66,9 +77,9 @@ def build(upload=None):
     d["net"] = d.gmv-d.refund
     assert d.city.eq(d.rider_id.map(riders.city)).all() and d.delivered_minutes.notna().all()
     assert d.customer_id.isin(users.customer_id).all()
-    assert d.gmv.gt(0).all() and d.discount.between(0,d.gmv).all()
-    assert d.refund.between(0,d.gmv).all() and d.delivery_fee.ge(0).all()
-    assert d.promised_minutes.gt(0).all() and d.delivered_minutes.gt(0).all()
+    audit["Numerical checks"]=numerical_checks(d)
+    if any(audit["Numerical checks"].values()):
+        raise ValueError("Invalid delivered-order values",audit["Numerical checks"])
     audit["Delivered"] = len(d)
     pre = d[d.local<START].groupby(ID).size()
     post = d[d.local>=START].merge(users[[ID,"experiment_group"]],on=ID,validate="m:1")

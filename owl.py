@@ -146,10 +146,19 @@ def parse(question,p,filters,prev):
         dim=prev["dim"]
     if dim is None and len(selections.get("band",[]))!=1:
         dim="band"
-    low=bool(re.search(r"\b(lowest|worst|least|fewest|smallest|negative|lower)\b",q))
-    if follow and not re.search(r"\b(highest|most|best|largest|lowest|worst|least|fewest)\b",q):
-        low=prev.get("low",low)
-    return dict(metric=m,selection=selections,dim=dim,low=low)
+    # Keep the user's intent, since "worst" changes direction across metrics.
+    if re.search(r"\b(lowest|least|fewest|smallest|negative|lower)\b",q):
+        intent="lowest"
+    elif re.search(r"\b(highest|most|largest|higher)\b",q):
+        intent="highest"
+    elif "worst" in q.split():
+        intent="worst"
+    elif "best" in q.split():
+        intent="best"
+    else:
+        intent=prev.get("intent","highest") if follow else "highest"
+    low = intent=="lowest" or (intent=="best" and m=="Refund %") or (intent=="worst" and m!="Refund %")
+    return dict(metric=m,selection=selections,dim=dim,low=low,intent=intent)
 
 def answer(question,p,users,filters,prev=None):
     if question.lower().strip(" ?.!\n") in ("did free delivery build a habit","did free delivery work",
@@ -217,6 +226,8 @@ def answer(question,p,users,filters,prev=None):
                               index=["Revenue","Rider","Packaging","Staffing","Contribution"])
             unit="₹"+basis
         formula+=" Staffing follows the original store-date allocation. Differences describe the accounts and cannot establish causation."
+    if m=="Refund %":
+        formula+=" A lower refunded share is better. The worst group has the highest refunded share."
     if dim=="experiment_group":
         formula+=" These are delivered-order summaries. Use Fee experiment for randomized effects including nonbuyers."
     tips=["By week","By store","What about Mumbai?"]

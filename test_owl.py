@@ -41,3 +41,37 @@ for q in ["Orders week 1 to week 8","GMV in Delhi","orders in week 99","Forecast
     except Clarify: continue
     raise AssertionError(q)
 print("Ask Owl metrics, comparisons, trial, context and unsupported requests passed")
+
+# 10 business measures x 4 ways to ask. Calculate expected answers from totals.
+night=p[p.band=="Night"]
+checks={
+    "refund rate":lambda g:100*g.refund.sum()/g.gmv.sum(),
+    "orders":lambda g:len(g),
+    "margin":lambda g:g.cm.sum()/len(g),
+    "total contribution":lambda g:g.cm.sum(),
+    "GMV":lambda g:g.gmv.sum(),
+    "net GMV":lambda g:g.gmv.sum()-g.refund.sum(),
+    "AOV":lambda g:g.gmv.sum()/len(g),
+    "on time rate":lambda g:100*g.ontime.sum()/len(g),
+    "repeat rate":lambda g:100*g.customer_id[g.customer_id.duplicated()].nunique()/g.customer_id.nunique(),
+    "buyers":lambda g:g.customer_id.nunique()
+}
+count=0
+for metric,calculate in checks.items():
+    values={city:calculate(g) for city,g in night.groupby("city")}
+    for word in ["best","worst","highest","lowest"]:
+        high=word in ("best","highest")
+        if metric=="refund rate" and word in ("best","worst"):
+            high=word=="worst"
+        question=f"Which city had the {word} {metric}?"
+        result=ask(question)
+        expected=sorted(values,key=values.get,reverse=high)
+        assert result["table"].index.tolist()==expected,question
+        assert expected[0] in result["text"]
+        np.testing.assert_allclose(result["table"].iloc[:,0],[values[k] for k in expected])
+        print(question,expected[0],round(values[expected[0]],4))
+        count+=1
+assert count==40
+ctx=ask("Which city has the worst margin?")["context"]
+assert ask("What about refund rate?",ctx)["table"]["Refund %"].is_monotonic_decreasing
+print("40 ranking questions passed plus cross-metric follow-up")

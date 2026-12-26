@@ -1,11 +1,14 @@
 name: Public dashboard check
 on:
+  schedule:
+    - cron: "47 3 * * *"
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - answers.sql
       - engine.py
+      - availability.py
       - app.py
       - insights.py
       - fee_effects.csv
@@ -62,6 +65,7 @@ jobs:
               f.get_by_text("10,070",exact=True).first.wait_for(timeout=30000)
               print("Bengaluru filter returned 10,070 orders",flush=True)
               f.get_by_text("Data quality",exact=True).first.click(timeout=15000)
+              f.get_by_text("Numerical checks",exact=True).first.wait_for(timeout=45000)
               f.get_by_text("z_delivered",exact=False).first.wait_for(timeout=45000)
               print("Shared MySQL answer file visible in Data quality",flush=True)
               for name, heading in [

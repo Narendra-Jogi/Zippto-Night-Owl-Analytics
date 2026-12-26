@@ -6,7 +6,8 @@ import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
 from scipy.stats import binomtest, chi2_contingency
-from engine import build, compare, SQL
+from engine import compare, SQL
+from availability import load_checked
 
 st.set_page_config(page_title="Zippto · Night Owl",page_icon="🦉",layout="wide")
 st.markdown("""
@@ -68,14 +69,24 @@ with st.sidebar:
     st.caption("Narendra Jogi · India AI Open")
 
 @st.cache_data(show_spinner="Checking orders, costs and 12 SQL results…",max_entries=1)
-def load_data(data):
-    return build(data)
+def load_data():
+    result,source=load_checked()
+    if result is None:
+        raise ConnectionError("Source and backup unavailable")
+    return result,source
 
 try:
-    p,u,audit,answers,fixed=load_data(None)
-except requests.RequestException:
-    st.error("The organizer’s dataset is unavailable. Please try again shortly.")
+    (p,u,audit,answers,fixed),source=load_data()
+except ConnectionError:
+    st.warning("Summary only · Source data unavailable. Interactive filters are paused.")
+    st.subheader("Night delivery results · 28 Sep – 22 Nov 2026")
+    st.write("The published study recorded 29,343 night deliveries. Each lost ₹21.52 on average after staffing. The recommendation was to test paid nights in Bengaluru before expanding.")
+    st.download_button("Read the verified report",Path("Report.pdf").read_bytes(),"Report.pdf","application/pdf")
+    if st.button("Retry data connection"):
+        st.rerun()
     st.stop()
+if source=="backup":
+    st.info("Using the last verified copy of the 2026 study. All 12 answers were checked again.")
 
 def plot(fig,height=315):
     fig.update_layout(template="plotly_dark",paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)",
@@ -463,6 +474,14 @@ elif page=="Data quality":
     st.caption("The axis zooms in on row changes. Refund amounts stay attached to their original orders.")
     st.dataframe(trace,hide_index=True)
     st.caption("Refund rows are linked to the original sale before exclusion. Time and city corrections overlap.")
+    st.subheader("Numerical checks")
+    checks=pd.DataFrame(list(audit["Numerical checks"].items()),columns=["Issue","Rows flagged"])
+    checks["Rows checked"]=audit["Delivered"]
+    st.dataframe(checks,hide_index=True,width="stretch")
+    st.caption("Each check covers all 16 weeks of deliveries. Refund events were matched first. Orders without a refund have ₹0 refunded. Invalid values stop the analysis for review.")
+    with st.expander("Where AI helped and how the numbers were checked"):
+        st.write("AI helped write queries, tests and explanations. An early suggestion applied night fees to daytime orders. The recorded daytime fees total ₹21,65,745 across 144,383 deliveries, or ₹15 on average. The calculation uses the fee on each order.")
+        st.write("A second calculation read the original CSV files independently and matched all 12 answers. We also tested how Ask Owl interprets best and worst. A higher refund rate is worse, while a higher margin is better.")
     st.json(audit)
     st.subheader("The 12 answers and their SQL")
     for i,(sql,answer) in enumerate(zip(SQL,answers),1):
