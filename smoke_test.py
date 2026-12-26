@@ -35,6 +35,18 @@ for page in app.radio[0].options:
         app.text_input[0].set_value("Which city has the lowest margin?").run()
         check()
         assert "Hyderabad" in str([m.value for m in app.markdown])
+        app.text_input[0].set_value("What about Bengaluru?").run()
+        check()
+        assert "1.77" in str([m.value for m in app.markdown])
+        app.text_input[0].set_value("Orders in Delhi").run()
+        check()
+        assert app.info
+        app.button[-1].click().run()
+        check()
+        assert not app.session_state["owl_history"]
+        app.button[2].click().run()
+        check()
+        assert "14.85%" in str([m.value for m in app.markdown])
     if page in ("Cohort retention","Customer segments"):
         assert app.metric[0].value == ("8,968" if page=="Cohort retention" else "42,000")
         app.selectbox[0].select("Mumbai").run()

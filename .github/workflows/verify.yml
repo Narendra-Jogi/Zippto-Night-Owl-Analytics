@@ -38,6 +38,8 @@ jobs:
           PY
       - name: Check 12 SQL results and eleven views
         run: python smoke_test.py
+      - name: Verify Ask Owl answers and guardrails
+        run: python test_owl.py
       - name: Check demand projections on all 56 nights
         run: python forecast.py
       - name: Verify adjusted effects and 2000 customer resamples

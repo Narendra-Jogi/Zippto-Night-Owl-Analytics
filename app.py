@@ -293,18 +293,75 @@ elif page=="Forecast":
     st.dataframe(u.groupby(u.n.gt(0).rename("Night buyer"))[["prior","day"]].mean())
     st.caption("Equal eight-week windows. Night buyers select themselves. See Fee experiment for randomized daytime evidence.")
 elif page=="Ask Owl":
-    st.write("Rule-based answers for the current selection. Try ‘Which city has the lowest margin?’ or ‘Repeat by week’.")
-    question = st.text_input("Ask about orders, GMV, AOV, margin, repeat or on time")
-    if question and not f.empty:
-        q = question.lower()
-        metric = next((v for k,v in [("margin","CM / order"),("profit","CM / order"),("repeat","Repeat %"),("on time","On time %"),("on-time","On time %"),("aov","AOV"),("gmv","GMV"),("orders","Orders")] if k in q),None)
-        key = next((v for k,v in [("week","week"),("store","store_id"),("city","city"),("cities","city"),("group","experiment_group"),("hour","hour")] if k in q),"band")
-        if metric:
-            s = pd.Series({k:summarize(g)[metric] for k,g in f.groupby(key)},name=metric).sort_values(ascending=any(t in q for t in ["lowest","worst","least"]))
-            st.write(f"{s.index[0]} ranks first in this ordering at {s.iloc[0]:,.2f} ({metric}).")
-            st.dataframe(s.round(2))
-        else:
-            st.info("Choose a supported metric and a city, store, week, group or hour breakdown.")
+    from owl import answer, Clarify, STARTERS
+    st.subheader("Ask about deliveries")
+    st.caption("Rule-based answers from cleaned orders. The cards above follow the dashboard filters. Named filters in a question override them for that answer. Check the scope beneath each question.")
+    filters=dict(city=city,band=band,week=week,experiment_group=group)
+    ss=st.session_state
+    if ss.get("owl_filters")!=filters:
+        ss.owl_filters=filters
+        ss.owl_context={}
+    history=ss.setdefault("owl_history",[])
+    def queue_owl(prompt=None):
+        ss.owl_pending=prompt or ss.owl_input
+        ss.owl_input=""
+    def reset_owl():
+        ss.owl_history=[]
+        ss.owl_context={}
+        ss.owl_input=""
+        ss.pop("owl_pending",None)
+    pending=ss.pop("owl_pending","").strip()
+    if pending:
+        try:
+            result=answer(pending,p,u,filters,ss.owl_context)
+            ss.owl_context=result["context"]
+        except Clarify as err:
+            result={"error":str(err),"suggestions":STARTERS}
+        history.append((pending[:240],result))
+        del history[:-20]
+    if history:
+        if len(history)>1:
+            with st.expander(f"Earlier questions · {len(history)-1}"):
+                for prompt,old in history[:-1]:
+                    st.text(prompt)
+                    if "error" in old:
+                        st.caption(old["error"])
+                    else:
+                        st.caption(old["scope"])
+                        st.markdown(old["text"])
+                    st.divider()
+        prompt,current=history[-1]
+        with st.chat_message("user"):
+            st.text(prompt)
+        with st.chat_message("assistant",avatar="🦉"):
+            if "error" in current:
+                st.info(current["error"])
+            else:
+                st.caption(current["scope"])
+                st.markdown(current["text"])
+                chart=current["chart"]
+                if len(chart)>1:
+                    fig=go.Figure()
+                    for i,col in enumerate(chart):
+                        if current["line"]:
+                            fig.add_scatter(x=chart.index,y=chart[col],name=col,mode="lines+markers",line_color=colors[i])
+                        else:
+                            fig.add_bar(x=chart.index,y=chart[col],name=col,
+                                        marker_color=["#ff998f" if v<0 else colors[0] for v in chart[col]])
+                    fig.update_yaxes(title=current["unit"])
+                    fig.update_xaxes(type="category")
+                    plot(fig,310)
+                with st.expander("Show calculation and source totals"):
+                    st.write(current["formula"])
+                    st.dataframe(current["table"].round(3),width="stretch")
+                    st.download_button("Download answer CSV",current["table"].to_csv().encode(),"owl_answer.csv","text/csv")
+    tips=history[-1][1]["suggestions"] if history and ss.owl_context else STARTERS
+    for cell,tip in zip(st.columns(3),tips):
+        cell.button(tip,on_click=queue_owl,args=(tip,),width="stretch")
+    st.text_input("Ask Owl",key="owl_input",max_chars=240,placeholder="Compare night margin in Hyderabad and Bengaluru",
+                  on_change=queue_owl)
+    st.button("Clear chat",on_click=reset_owl)
+    st.caption("Try orders, GMV, net GMV, AOV, margin, total contribution, buyers, refund rate, repeat or on-time rate. Ask one metric at a time. Follow up with ‘By week’ or ‘What about Mumbai?’. Changing filters resets context. This session keeps the last 20 turns.")
 elif page=="Data quality":
     st.success("All 12 SQL results matched the independent CSV calculations.")
     steps=["Raw","Unique events","Real events","After cancellations","Delivered"]

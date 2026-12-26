@@ -11,6 +11,7 @@ on:
       - fee_effects.csv
       - experiment.py
       - forecast.py
+      - owl.py
       - .github/workflows/public-dashboard.yml
 permissions: {}
 jobs:
@@ -80,5 +81,13 @@ jobs:
               f.get_by_role("tab",name="Model accuracy").first.click(timeout=15000)
               f.get_by_text("Download backtest CSV",exact=True).first.wait_for(timeout=15000)
               print("Public demand forecast and model tests available",flush=True)
+              f.get_by_text("Ask Owl",exact=True).first.click(timeout=30000)
+              f.get_by_role("button",name="Which city has the lowest margin?").click(timeout=30000)
+              f.get_by_text("has the lowest CM / order",exact=False).first.wait_for(timeout=20000)
+              box=f.get_by_placeholder("Compare night margin in Hyderabad and Bengaluru")
+              box.fill("What about Bengaluru?")
+              box.press("Enter")
+              f.get_by_text("₹1.77",exact=False).first.wait_for(timeout=20000)
+              print("Ask Owl ranking and follow-up available",flush=True)
               browser.close()
           PY
