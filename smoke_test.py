@@ -6,9 +6,19 @@ def check():
 check()
 assert len(app.radio[0].options)==12
 assert "29,343" in str([m.value for m in app.markdown])
+assert any("Test paid nights" in m.value for m in app.markdown)
+app.button[2].click().run()
+check()
+assert app.radio[0].value=="CFO Decision Lab"
+app.radio[0].set_value("Overview").run()
+check()
 app.selectbox[0].select("Bengaluru").run()
 check()
 assert "10,070" in str([m.value for m in app.markdown])
+assert not any("Test paid nights" in m.value for m in app.markdown)
+app.selectbox[2].select(1).run()
+check()
+app.selectbox[2].select("All").run()
 app.selectbox[0].select("All").run()
 for page in app.radio[0].options:
     app.radio[0].set_value(page).run()

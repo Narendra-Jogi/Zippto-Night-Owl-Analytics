@@ -54,6 +54,7 @@ jobs:
                   for frame in page.frames:
                       print(urlsplit(frame.url).hostname,frame.locator("body").inner_text(timeout=5000)[:350])
                   raise AssertionError("Overview did not load")
+              f.get_by_text("Test paid nights in Bengaluru before expanding",exact=True).first.wait_for(timeout=40000)
               print("Signed-out overview loaded",flush=True)
               print(body[:550],flush=True)
               f.locator('[data-testid="stSelectbox"]').first.click(timeout=15000)

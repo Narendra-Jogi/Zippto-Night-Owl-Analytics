@@ -12,19 +12,49 @@ st.set_page_config(page_title="Zippto · Night Owl",page_icon="🦉",layout="wid
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap');
-.stApp, .stApp p, .stApp label, .stApp button {font-family:Inter, sans-serif}
-.stApp h1,.stApp h2,.stApp h3,.value{font-family:Manrope,sans-serif;letter-spacing:-.025em}
-.stApp h1{font-size:clamp(1.65rem,3vw,2.25rem);border-bottom:1px solid #583974;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:8px 0 16px}
-.tile,.spot{padding:16px 12px;border:1px solid #37363f;border-radius:14px;background:#191b20;color:#d4cddd;font-size:13px}
-.spot{padding:24px;background:linear-gradient(120deg,#302138,#191b20);line-height:2}
-.value{font-size:clamp(18px,1.7vw,29px);color:#faf8ff;font-weight:600;font-variant-numeric:tabular-nums}
-.loss{color:#ff998f}.gain{color:#53dbad}
-@media(max-width:1150px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+.stApp, .stApp p, .stApp label, .stApp button {font-family:Inter,Arial,sans-serif}
+.stApp h1,.stApp h2,.stApp h3,.value,.headline{font-family:Manrope,Inter,sans-serif;letter-spacing:-.035em}
+.stApp h1{font-size:clamp(1.7rem,3vw,2.45rem);padding-top:0}
+.stApp h3{font-size:1.22rem;letter-spacing:-.022em}
+[data-testid="stSidebar"]{background:#121318;border-right:1px solid #272833}
+[data-testid="stSidebar"] [role="radiogroup"]{gap:2px}
+[data-testid="stSidebar"] [role="radiogroup"]>label{position:relative;padding:5px 9px;border-radius:8px;margin:0;min-height:31px}
+[data-testid="stSidebar"] [role="radiogroup"]>label:hover{background:#202128}
+[data-testid="stSidebar"] label:has(input:checked){background:#282136;box-shadow:inset 3px 0 #c4a2ff}
+[data-testid="stSidebar"] label:has(input:checked) p{color:#decaff;font-weight:600}
+[data-testid="stSidebar"] [role="radiogroup"]>label:is(:nth-child(1),:nth-child(5),:nth-child(9)){margin-top:30px}
+[data-testid="stSidebar"] [role="radiogroup"]>label:is(:nth-child(1),:nth-child(5),:nth-child(9))::before{position:absolute;top:-23px;left:9px;font-size:10px;letter-spacing:.15em;color:#aca6bc;font-weight:700}
+[data-testid="stSidebar"] [role="radiogroup"]>label:nth-child(1)::before{content:"01    OPERATIONS"}
+[data-testid="stSidebar"] [role="radiogroup"]>label:nth-child(5)::before{content:"02    CUSTOMERS"}
+[data-testid="stSidebar"] [role="radiogroup"]>label:nth-child(9)::before{content:"03    PLANNING & AUDIT"}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.tile,.spot,.brief{padding:16px;border:1px solid #30313b;border-radius:15px;background:#18191f;color:#c4c3cf;font-size:13px}
+.tile{padding:15px 12px;min-width:0}
+.tile .value{margin:6px 0 10px}
+.value{font-size:clamp(17px,1.65vw,28px);color:#faf8ff;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.loss{color:#ffab9f}.gain{color:#6adbb5}
+.mini{display:flex;align-items:flex-end;gap:4px;height:23px}
+.mini i{background:#aa8ae3;flex:1;border-radius:2px;opacity:.52}
+.mini i:last-child{opacity:1}
+.brief{position:relative;overflow:hidden;padding:21px 26px;border-color:#423751;background:radial-gradient(ellipse at 95% 10%,#302440,transparent 50%),#19191f}
+.eyebrow{font-size:10px;letter-spacing:.16em;font-weight:700;color:#cbaafa;text-transform:uppercase;margin-bottom:7px}
+.headline{font-size:clamp(19px,2.1vw,29px);line-height:1.26;color:#fbfaff;font-weight:700;margin:0 0 9px}
+.brief .copy{font-size:14px;line-height:1.6;max-width:850px;color:#d0ced9}
+.spot{padding:22px}
+.spot .value{font-size:clamp(24px,2.6vw,36px);margin-bottom:15px}
+.pair{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #30313b;padding:10px 0;font-size:14px}
+.pair b{color:#faf8ff;font-variant-numeric:tabular-nums}
+[data-testid="stMetric"]{padding:13px 16px;background:#18191f;border:1px solid #30313b;border-radius:14px}
+[data-testid="stMetricValue"]{font-family:Manrope,Inter,sans-serif;font-size:clamp(18px,2.1vw,32px);letter-spacing:-.035em}
+@media(max-width:1300px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:630px){.grid{grid-template-columns:repeat(2,1fr)}.brief{padding:18px}.tile .value{font-size:19px}}
 </style>""",unsafe_allow_html=True)
 additional=["Cohort retention","Customer segments","Store rankings"]
-nav=["Overview","Day vs night","Unit economics","Customers","Fee experiment","Forecast","Ask Owl","Data quality"]+additional+["CFO Decision Lab"]
+nav=["Overview","Day vs night","Unit economics","Store rankings",
+     "Customers","Cohort retention","Customer segments","Fee experiment",
+     "Forecast","CFO Decision Lab","Ask Owl","Data quality"]
+def go_to(target):
+    st.session_state.workspace=target
 with st.sidebar:
     logo=Path("Zippto Night Owl Dashboard Banner.png")
     if logo.exists():
@@ -32,7 +62,7 @@ with st.sidebar:
     else:
         st.image("assets/owl.svg",width="stretch")
         st.caption("NIGHT OWL  /  The city sleeps. The data speaks.")
-    page=st.radio("Workspace",nav)
+    page=st.radio("Workspace",nav,key="workspace",label_visibility="collapsed")
     st.link_button("Open CFO report ↗","https://github.com/Narendra-Jogi/Zippto-Night-Owl-Analytics/blob/main/Report.pdf")
     st.divider()
     st.caption("Narendra Jogi · India AI Open")
@@ -62,7 +92,8 @@ def summarize(x):
     return pd.Series({"Orders":len(x),"GMV":x.gmv.sum(),"AOV":x.gmv.mean(),"CM / order":x.cm.mean(),
         "Repeat %":100*x.customer_id.value_counts().ge(2).mean(),"On time %":100*x.ontime.mean()})
 
-st.caption("ZIPPTO   /   28 SEP – 22 NOV 2026   /   IST")
+section=["Operations","Customers","Planning & audit"][nav.index(page)//4]
+st.markdown(f'<div class="eyebrow">Zippto &nbsp; / &nbsp; {section} &nbsp; · &nbsp; 28 Sep – 22 Nov 2026 &nbsp; · &nbsp; IST</div>',unsafe_allow_html=True)
 st.title("Delivery performance" if page=="Overview" else page)
 colors=["#bc8bef","#64cdc2","#adb8e9","#efb873"]
 n=p[p.band=="Night"]
@@ -80,12 +111,47 @@ if page in ["Overview","Customers","Ask Owl","Day vs night"]:
         st.info("No deliveries in this selection.")
         st.stop()
     metrics=summarize(f)
+    if page=="Overview":
+        default=(city,band,week,group)==("All","Night","All","Both")
+        if default:
+            heading="Test paid nights in Bengaluru before expanding"
+            intro=(f"{len(f):,} night deliveries generated {money(f.variable.sum())} before staffing. "
+                   f"Keeping 16 stores open cost {money(f.store.sum())}, leaving a {money(abs(f.cm.sum()))} shortfall. "
+                   "Only one store covered its overnight costs.")
+            kicker="CFO recommendation   /   Eight weeks"
+        else:
+            kicker=f"{city if city!='All' else 'All cities'} · {band if band!='Both' else 'Day and night'} · "+("All weeks" if week=="All" else f"Week {week}")+" · "+{"Both":"Both groups","control":"Control","free_delivery":"Free group"}[group]
+            heading=f"{money(abs(f.cm.mean()))} "+("earned" if f.cm.sum()>=0 else "lost")+" per delivery"
+            intro=f"{len(f):,} deliveries generated {money(f.variable.sum())} before staffing. Allocated overnight costs were {money(f.store.sum())}. "
+            if group!="Both":
+                intro+="Use Fee experiment for the effect per assigned customer."
+            elif band=="Night":
+                intro+="Check store rankings before changing the fee."
+            else:
+                intro+="Use Day vs night to compare shifts within a market."
+        st.markdown(f'<div class="brief"><div class="eyebrow">{kicker}</div><div class="headline">{heading}</div><div class="copy">{intro}</div></div>',unsafe_allow_html=True)
     tiles=[]
+    period="week" if week=="All" else "date"
+    if page=="Overview":
+        series=pd.DataFrame([summarize(part) for _,part in f.groupby(period)])
     for label,val in metrics.items():
         display=f"{val:,.0f}" if label=="Orders" else f"{val:.2f}%" if "%" in label else money(val)
         tone="loss" if val<0 else ""
-        tiles.append(f'<div class="tile">{label}<div class="value {tone}">{display}</div></div>')
+        mini=""
+        if page=="Overview":
+            values=series[label]
+            low,high=min(0,values.min()),max(0,values.max())
+            scale=100/(high-low or 1)
+            bars=[]
+            for v in values:
+                bottom=(min(v,0)-low)*scale
+                color="#ffab9f" if v<0 else "#b998ee"
+                bars.append(f'<i style="position:relative;bottom:{bottom:.2f}%;height:{abs(v)*scale:.2f}%;background:{color}" title="{v:,.2f}"></i>')
+            mini='<div class="mini" aria-hidden="true">'+"".join(bars)+'</div>'
+        tiles.append(f'<div class="tile">{label}<div class="value {tone}">{display}</div>{mini}</div>')
     st.markdown('<div class="grid">'+"".join(tiles)+'</div>',unsafe_allow_html=True)
+    if page=="Overview":
+        st.caption("Bars show each "+("launch week" if period=="week" else "day")+" in order. Coral bars show losses. Each measure has its own scale.")
     st.caption("Repeat counts buyers with two or more deliveries in this selection. Costs retain their store-date allocation.")
 elif page=="CFO Decision Lab":
     from decision_lab import show
@@ -109,21 +175,25 @@ else:
     st.caption("Full study population · 42,000 assigned customers · midnight to 04:00 IST excluded at 04:00")
 
 if page=="Overview":
-    left,right=st.columns(2)
+    left,right=st.columns([2,3])
     with left:
         total=f.cm.sum()
         tone="loss" if total<0 else "gain"
-        st.markdown(f"""<div class="spot">Total contribution
-        <div class="value {tone}" style="font-size:2rem">{money(total)}</div>
-        Before staffing &nbsp; {money(f.variable.sum())}<br>
-        Overnight staffing &nbsp; {money(f.store.sum())}<br>
-        Net GMV &nbsp; {money(f.net.sum())}</div>""",unsafe_allow_html=True)
+        pairs=[("Net GMV",f.net.sum()),("Before staffing",f.variable.sum()),("Overnight staffing",f.store.sum())]
+        details="".join(f'<div class="pair"><span>{label}</span><b>{money(v)}</b></div>' for label,v in pairs)
+        st.markdown(f'<div class="spot"><div class="eyebrow">Total contribution</div><div class="value {tone}">{money(total)}</div>{details}</div>',unsafe_allow_html=True)
     with right:
-        st.subheader("Contribution per order · ₹")
-        g=f.groupby("city",as_index=False).cm.mean().sort_values("cm")
-        plot(px.bar(g,x="cm",y="city",orientation="h",text_auto=".2f",color_discrete_sequence=colors,labels={"cm":"₹ per delivery","city":""}),245)
-    if (city,band,week,group)==("All","Night","All","Both"):
-        st.info("Bengaluru needs 81.7% of current volume to break even at ₹25. Explore the fee and demand sliders under Unit economics.")
+        g=f.groupby("city" if city=="All" else "store_id",as_index=False).cm.mean().sort_values("cm")
+        st.markdown("**Contribution per order · ₹ by "+("city" if city=="All" else "store")+"**")
+        fig=go.Figure(go.Bar(x=g.cm,y=g.iloc[:,0],orientation="h",text=[f"{x:+.2f}" for x in g.cm],
+            textposition="outside",cliponaxis=False,marker_color=["#ffa99b" if x<0 else "#66d6b3" for x in g.cm],
+            hovertemplate="%{y} · ₹%{x:.2f}<extra></extra>"))
+        fig.update_xaxes(range=[min(0,g.cm.min())-max(g.cm.abs().max(),1)*.33,max(0,g.cm.max())+max(g.cm.abs().max(),1)*.33],zerolinecolor="#aaa1bb")
+        plot(fig,227)
+    if default:
+        st.caption("At ₹25 per order, Bengaluru needs 81.7% of current volume to cover staffing if the basket mix holds. Test that assumption in the Decision Lab.")
+    for slot,label,target in zip(st.columns(3),["Trace the costs","Check the fee experiment","Try a decision scenario"],["Unit economics","Fee experiment","CFO Decision Lab"]):
+        slot.button(label,key="jump_"+target,on_click=go_to,args=(target,),width="stretch")
     st.subheader("Demand over time")
     unit="week" if week=="All" else "date"
     trend=f.groupby([unit,"band"]).size().reset_index(name="Orders")
@@ -163,10 +233,18 @@ elif page=="Unit economics":
     st.dataframe(h.groupby(["city","band"])[["gmv","discount","delivery_fee","revenue","rider","pack","store","cm","stress"]].mean().round(2))
     st.caption("Revenue = 22% × (GMV − discount) + fee. Stress also deducts 22% of refunds.")
     n=h[h.band=="Night"]
-    plot(go.Figure(go.Waterfall(x=["Night revenue","Rider","Packaging","Store","Contribution"],
-        measure=["absolute","relative","relative","relative","total"],
-        y=[n.revenue.mean(),-n.rider.mean(),-n.pack.mean(),-n.store.mean(),0],
-        decreasing=dict(marker_color="#fa9f90"),totals=dict(marker_color="#bc8bef"))))
+    st.markdown("**Night delivery · where the money goes**")
+    goods=.22*(n.gmv.mean()-n.discount.mean())
+    st.caption(f"Average basket {money(n.gmv.mean())} less {money(n.discount.mean())} in discounts leaves {money(goods)} at a 22% merchandise margin.")
+    parts=[goods,n.delivery_fee.mean(),0,-n.rider.mean(),-n.pack.mean(),0,-n.store.mean(),0]
+    labels=["Goods","Fee","Revenue","Rider","Pack","Before staff","Staffing","Final CM"]
+    values=[goods,n.delivery_fee.mean(),n.revenue.mean(),-n.rider.mean(),-n.pack.mean(),n.variable.mean(),-n.store.mean(),n.cm.mean()]
+    fig=go.Figure(go.Waterfall(x=labels,measure=["absolute","relative","total","relative","relative","total","relative","total"],
+        y=parts,text=[f"{v:.2f}" for v in values],textposition="outside",
+        hovertemplate="%{x} · ₹%{text}<extra></extra>",connector_line_color="#686075",
+        increasing_marker_color="#64cdc2",decreasing_marker_color="#fa9f90",totals_marker_color="#bc8bef"))
+    fig.update_yaxes(title="₹ per night delivery",range=[min(values+[0])-15,max(values)+23])
+    plot(fig,360)
     st.subheader("How much demand can a paid shift lose?")
     st.caption("Fixed basket mix, route rates and capacity. Retained volume is an assumption.")
     fee=st.slider("Night fee in ₹",0,50,25)
@@ -370,9 +448,23 @@ elif page=="Data quality":
     steps=["Raw","Unique events","Real events","After cancellations","Delivered"]
     trace=pd.DataFrame({"Stage":steps,"Rows":[audit[k] for k in steps]})
     trace["Removed"]=trace.Rows.diff().fillna(0).mul(-1).astype(int)
+    st.subheader("From raw events to delivered orders")
+    counts=trace.Rows.tolist()
+    changes=(-trace.Removed.iloc[1:]).tolist()
+    st.caption(f"{counts[0]:,} source rows · {counts[-1]:,} delivered orders across 16 weeks · {len(p):,} since launch")
+    waterfall=go.Figure(go.Waterfall(orientation="h",measure=["absolute"]+["relative"]*4+["total"],
+        y=["Raw rows","Duplicates","Test orders","Cancellations","Refund events","Delivered"],
+        x=[counts[0],*changes,0],text=[f"{x:,}" for x in [counts[0],*changes,counts[-1]]],
+        textposition="outside",hovertemplate="%{y} · %{text}<extra></extra>",
+        connector_line_color="#686075",decreasing_marker_color="#ffab9f",totals_marker_color="#bea0ff"))
+    waterfall.update_yaxes(autorange="reversed")
+    waterfall.update_xaxes(range=[counts[-1]-12000,counts[0]+12000],tickformat="~s")
+    plot(waterfall,305)
+    st.caption("The axis zooms in on row changes. Refund amounts stay attached to their original orders.")
     st.dataframe(trace,hide_index=True)
     st.caption("Refund rows are linked to the original sale before exclusion. Time and city corrections overlap.")
     st.json(audit)
+    st.subheader("The 12 answers and their SQL")
     for i,(sql,answer) in enumerate(zip(SQL,answers),1):
         st.markdown(f"**Q{i}**")
         st.dataframe(answer,hide_index=True)
