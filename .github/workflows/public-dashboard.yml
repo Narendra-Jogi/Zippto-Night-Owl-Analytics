@@ -4,7 +4,7 @@ on:
     - cron: "47 3 * * *"
   workflow_dispatch:
   push:
-    branches: [main, final-quality-and-reliability]
+    branches: [main]
     paths:
       - answers.sql
       - engine.py

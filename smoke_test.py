@@ -36,6 +36,9 @@ for page in app.radio[0].options:
         app.slider[-1].set_value(100).run()
         check()
         assert app.metric[0].value=="₹0.00"
+    if page=="Data quality":
+        assert any(h.value=="Numerical checks" for h in app.subheader)
+        assert any("z_delivered" in c.value for c in app.code)
     if page=="Forecast":
         assert [m.value for m in app.metric]==["14,152","13,170 – 15,134","45.4 orders"]
         for city,orders in [("Bengaluru","4,892"),("Mumbai","4,444"),("Gurugram","2,476"),("Hyderabad","2,340"),("All cities","14,152")]:

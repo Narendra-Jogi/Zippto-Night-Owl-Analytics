@@ -7,7 +7,6 @@ import plotly.express as px
 import plotly.graph_objects as go
 from scipy.stats import binomtest, chi2_contingency
 from engine import compare, SQL
-from availability import load_checked
 
 st.set_page_config(page_title="Zippto · Night Owl",page_icon="🦉",layout="wide")
 st.markdown("""
@@ -69,14 +68,23 @@ with st.sidebar:
     st.caption("Narendra Jogi · India AI Open")
 
 @st.cache_data(show_spinner="Checking orders, costs and 12 SQL results…",max_entries=1)
-def load_data():
-    result,source=load_checked()
+def load_data(data_version):
+    # Streamlit may retain imported modules across a live deployment.
+    import engine
+    import availability
+    from importlib import reload
+    if not hasattr(engine,"numerical_checks"):
+        reload(engine)
+        reload(availability)
+    result,source=availability.load_checked()
     if result is None:
         raise ConnectionError("Source and backup unavailable")
+    if "Numerical checks" not in result[2]:
+        raise ConnectionError("Outdated analysis")
     return result,source
 
 try:
-    (p,u,audit,answers,fixed),source=load_data()
+    (p,u,audit,answers,fixed),source=load_data("validated-orders-v2")
 except ConnectionError:
     st.warning("Summary only · Source data unavailable. Interactive filters are paused.")
     st.subheader("Night delivery results · 28 Sep – 22 Nov 2026")
